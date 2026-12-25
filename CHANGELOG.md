@@ -2,6 +2,15 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.1.0] - 2026-12-25
+### Added
+- Infraestructura Docker Compose (`infrastructure/compose.yaml`) con redes `homeai_edge` y `homeai_internal`, imágenes fijadas (sin `:latest`), healthchecks, `restart: unless-stopped`, límites de RAM para perfil 8 GB y sin montar `/var/run/docker.sock`.
+- Servicios esenciales: `caddy`, `homeassistant`, `mosquitto` (`allow_anonymous false`) y `nodered`.
+- Perfiles opcionales: `ai` (`ollama` vacío sin modelos), `monitoring` (`prometheus`/`grafana`) y `protocols` (`zigbee2mqtt`).
+- Configuraciones `infrastructure/caddy/Caddyfile`, `infrastructure/mosquitto/mosquitto.conf` e `infrastructure/.env.example`.
+- Scripts idempotentes `installer/install-docker.sh` (Debian 13 `trixie`) e `installer/deploy-stack.sh` (genera credenciales aleatorias de Mosquitto sin contraseñas fijas).
+- Pruebas unitarias `tests/unit/test_stage03_infrastructure.py`, cobertura `shellcheck` ampliada en `.github/workflows/ci.yml` y trazabilidad en `aidlc-docs/work-items/WI-003.md`.
+
 ## [0.0.2] - 2026-12-25
 ### Added
 - Plantillas APT Debian 13 (`trixie`): `installer/apt/sources.list.trixie`, `packages-base.txt` (minimal sin escritorio) y `packages-kiosk.txt` (opcional).

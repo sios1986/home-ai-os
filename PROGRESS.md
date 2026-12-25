@@ -14,4 +14,4 @@ Registro oficial por etapa (responsable, estado, evidencia, incidencias y fecha 
 |---|---|---|---|---|---|---|
 | 01 — Entorno de desarrollo | `0.0.1` | Host dev validado; ISO diferida | Agente + Usuario | `aidlc-docs/work-items/WI-001.md` | Instalación de ISO Debian 13 diferida al equipo físico de pruebas | 2026-12-25 |
 | 02 — Sistema base | `0.0.2` | Implementado (pendiente validación en equipo físico Debian 13) | Agente | `aidlc-docs/work-items/WI-002.md` | Pendiente ejecutar `installer/base-system.sh` y medir RAM/reinicios en Debian 13 físico | 2026-12-25 |
-| 03 — Infraestructura Docker | `0.1.0` | Pendiente | — | — | — | — |
+| 03 — Infraestructura Docker | `0.1.0` | Implementado (pendiente prueba en vivo con daemon Docker) | Agente | `aidlc-docs/work-items/WI-003.md` | En la sesión del agente el socket Docker no tenía grupo `docker` activo; usuario puede correr smoke test en su terminal con `newgrp docker` | 2026-12-25 |

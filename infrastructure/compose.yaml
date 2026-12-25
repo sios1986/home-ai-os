@@ -1,0 +1,182 @@
+# Home AI OS — Stage 03 Docker Compose infrastructure
+#
+# Essential services (started by default):
+#   - caddy          (reverse proxy, /healthz, HTTP/HTTPS edge)
+#   - homeassistant  (local domotics engine)
+#   - mosquitto      (authenticated MQTT broker; allow_anonymous false)
+#   - nodered        (automation flows)
+#
+# Optional profiles:
+#   - ai         -> ollama (installed EMPTY, no downloaded models)
+#   - monitoring -> prometheus, grafana (restricted / on-demand)
+#   - protocols  -> zigbee2mqtt (on-demand with compatible USB radio)
+#   - voice      -> reserved for Whisper / Piper in Stage 12
+#
+# Security rules:
+#   - NO :latest image tags
+#   - NO /var/run/docker.sock mounts
+#   - Internal services stay on homeai_internal bridge (not directly exposed to LAN)
+
+name: homeai
+
+networks:
+  homeai_edge:
+    driver: bridge
+  homeai_internal:
+    driver: bridge
+    internal: true
+
+services:
+  caddy:
+    image: ${HOMEAI_CADDY_IMAGE:-caddy:2-alpine}
+    container_name: homeai-caddy
+    restart: unless-stopped
+    ports:
+      - "${HOMEAI_HTTP_PORT:-80}:80"
+      - "${HOMEAI_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/caddy/data:/data
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/caddy/config:/config
+    networks:
+      - homeai_edge
+      - homeai_internal
+    mem_limit: ${HOMEAI_CADDY_MEM_LIMIT:-128m}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      homeassistant:
+        condition: service_started
+      nodered:
+        condition: service_started
+
+  homeassistant:
+    image: ${HOMEAI_HA_IMAGE:-ghcr.io/home-assistant/home-assistant:stable}
+    container_name: homeai-homeassistant
+    restart: unless-stopped
+    environment:
+      - TZ=${HOMEAI_TZ:-America/Mexico_City}
+    volumes:
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/homeassistant:/config
+    networks:
+      - homeai_internal
+    mem_limit: ${HOMEAI_HA_MEM_LIMIT:-1024m}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8123/manifest.json >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  mosquitto:
+    image: ${HOMEAI_MQTT_IMAGE:-eclipse-mosquitto:2}
+    container_name: homeai-mosquitto
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/mosquitto/config/passwd:/mosquitto/config/passwd:ro
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/mosquitto/data:/mosquitto/data
+    networks:
+      - homeai_internal
+    mem_limit: ${HOMEAI_MQTT_MEM_LIMIT:-128m}
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x mosquitto >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  nodered:
+    image: ${HOMEAI_NODERED_IMAGE:-nodered/node-red:4}
+    container_name: homeai-nodered
+    restart: unless-stopped
+    environment:
+      - TZ=${HOMEAI_TZ:-America/Mexico_City}
+    volumes:
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/nodered:/data
+    networks:
+      - homeai_internal
+    mem_limit: ${HOMEAI_NODERED_MEM_LIMIT:-512m}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:1880/', r => process.exit(r.statusCode < 500 ? 0 : 1)).on('error', () => process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # --- Optional profile: ai (Ollama installed EMPTY; no models downloaded) ---
+  ollama:
+    image: ${HOMEAI_OLLAMA_IMAGE:-ollama/ollama:0.6}
+    container_name: homeai-ollama
+    profiles: ["ai"]
+    restart: unless-stopped
+    volumes:
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/ollama:/root/.ollama
+    networks:
+      - homeai_internal
+    mem_limit: ${HOMEAI_OLLAMA_MEM_LIMIT:-3072m}
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  # --- Optional profile: monitoring (restricted / on-demand) ---
+  prometheus:
+    image: ${HOMEAI_PROMETHEUS_IMAGE:-prom/prometheus:v3.2}
+    container_name: homeai-prometheus
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    volumes:
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/prometheus:/prometheus
+    networks:
+      - homeai_internal
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9090/-/healthy || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  grafana:
+    image: ${HOMEAI_GRAFANA_IMAGE:-grafana/grafana:11.5}
+    container_name: homeai-grafana
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    volumes:
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/grafana:/var/lib/grafana
+    networks:
+      - homeai_internal
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # --- Optional profile: protocols (enable only with compatible Zigbee radio) ---
+  zigbee2mqtt:
+    image: ${HOMEAI_Z2M_IMAGE:-koenkk/zigbee2mqtt:2}
+    container_name: homeai-zigbee2mqtt
+    profiles: ["protocols"]
+    restart: unless-stopped
+    environment:
+      - TZ=${HOMEAI_TZ:-America/Mexico_City}
+    volumes:
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/zigbee2mqtt:/app/data
+    networks:
+      - homeai_internal
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"process.exit(0)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

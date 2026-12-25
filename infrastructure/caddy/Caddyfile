@@ -1,0 +1,24 @@
+# Home AI OS — Reverse proxy configuration (Stage 03 baseline)
+# Provides health endpoint and routes essential local services without exposing internals.
+
+{
+	auto_https off
+}
+
+:80 {
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	respond /healthz "OK" 200
+
+	handle_path /nodered/* {
+		reverse_proxy nodered:1880
+	}
+
+	handle {
+		reverse_proxy homeassistant:8123
+	}
+}

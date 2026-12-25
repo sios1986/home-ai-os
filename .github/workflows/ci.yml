@@ -19,9 +19,9 @@ jobs:
 
       - name: Validate shell script syntax
         run: |
-          bash -n installer/dev-setup.sh installer/base-system.sh maintenance/measure-baseline.sh
+          bash -n installer/*.sh maintenance/*.sh
           if command -v shellcheck >/dev/null 2>&1; then
-            shellcheck installer/dev-setup.sh installer/base-system.sh maintenance/measure-baseline.sh
+            shellcheck installer/*.sh maintenance/*.sh
           fi
 
       - name: Run unit tests (structure, AI-DLC integrity, hygiene)

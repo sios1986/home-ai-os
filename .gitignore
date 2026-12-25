@@ -20,6 +20,7 @@ secrets/
 *.sqlite3
 data/
 runtime/
+.runtime/
 backups/
 
 # AI models (never commit downloaded LLM weights)
