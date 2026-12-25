@@ -1,7 +1,7 @@
 # Developer Handoff — Home AI OS
 
 ## Key Cross-Work-Item Facts
-- **Repository:** `/home/sios/ProyectosOsvninnova/HomeAI-OS` (branch `main`).
+- **Repository:** `/home/sios/ProyectosOsvninnova/home-ai-os` (branch `main`; renamed from `HomeAI-OS` on 2026-12-25).
 - **Methodology:** AI-DLC v11.4 Adaptive MCP Selection (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.aidlc/`). Keep AI-DLC files clean; only a trailing link section was added to `AGENTS.md` pointing to `.agents/rules/home-ai-os.md`.
 - **Project Domain Rules:** `.agents/rules/home-ai-os.md` (mirrored in `.cursor/rules/home-ai-os.mdc`). These complement and never override AI-DLC v11.4.
 - **Durable Traceability:** `aidlc-docs/` is intentionally tracked in Git.
