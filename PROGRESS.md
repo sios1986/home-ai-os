@@ -4,14 +4,14 @@ Registro oficial por etapa (responsable, estado, evidencia, incidencias y fecha 
 
 ## Inventario del entorno de desarrollo (2026-12-25)
 - **Equipo de desarrollo:** Pop!\_OS 24.04 LTS (`noble`), Intel Core i5-1135G7 (8 hilos, VMX activo, `/dev/kvm` disponible), 23 GiB RAM (~8.6 GiB libres durante inventario), 346 GB libres en `/`.
-- **Herramientas verificadas:** `git 2.43.0`, `python3 3.12.3` (`venv` OK), `node v18.19.1`, `npm 9.2.0`.
-- **Pendientes opcionales/sistema en host de desarrollo:** `docker` + `docker compose`, `python3-pip`, y (opcional) `qemu-kvm`/`libvirt`/`virt-manager` (script preparado en `installer/dev-setup.sh`).
-- **Equipo de pruebas de ISO:** equipo separado del usuario (ISO objetivo: Debian 13 `amd64` `netinst`).
+- **Herramientas verificadas en host de desarrollo (captura 2026-12-25):** `git 2.43.0`, `python3 3.12.3` (`venv` OK), `pip3 24.0`, `node v18.19.1`, `npm 9.2.0`, `docker 29.10.2`, `docker compose v5.8.1`. Sin VMs (`qemu/libvirt/virt-manager` no instalados, según decisión del usuario).
+- **Equipo de pruebas de ISO:** equipo físico dedicado del usuario (instalación Debian 13 `amd64` `netinst` diferida).
+- **Lenovo Yoga 370:** reservada únicamente para la instalación final (Etapa 16); no modificar su disco antes.
 
 ## Seguimiento por etapa
 
 | Etapa | Versión | Estado | Responsable | Evidencia / Work Item | Incidencias | Fecha |
 |---|---|---|---|---|---|---|
-| 01 — Entorno de desarrollo | `0.0.1` | Implementado (pendiente verificación manual del usuario) | Agente + Usuario | `aidlc-docs/work-items/WI-001.md` | Falta instalar Docker/`pip3` en host y descargar ISO Debian 13 en equipo de pruebas | 2026-12-25 |
-| 02 — Sistema base | `0.0.2` | Pendiente | — | — | — | — |
+| 01 — Entorno de desarrollo | `0.0.1` | Host dev validado; ISO diferida | Agente + Usuario | `aidlc-docs/work-items/WI-001.md` | Instalación de ISO Debian 13 diferida al equipo físico de pruebas | 2026-12-25 |
+| 02 — Sistema base | `0.0.2` | Implementado (pendiente validación en equipo físico Debian 13) | Agente | `aidlc-docs/work-items/WI-002.md` | Pendiente ejecutar `installer/base-system.sh` y medir RAM/reinicios en Debian 13 físico | 2026-12-25 |
 | 03 — Infraestructura Docker | `0.1.0` | Pendiente | — | — | — | — |

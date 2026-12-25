@@ -1,0 +1,29 @@
+# Home AI OS — Debian 13 (trixie) minimal base packages (headless)
+# One package per line. Lines starting with '#' are ignored.
+# Desktop/kiosk packages belong in packages-kiosk.txt.
+
+network-manager
+avahi-daemon
+avahi-utils
+libnss-mdns
+nftables
+sudo
+ca-certificates
+curl
+gnupg
+locales
+tzdata
+openssh-server
+chrony
+logrotate
+unattended-upgrades
+jq
+iproute2
+iputils-ping
+dnsutils
+procps
+htop
+lsof
+pciutils
+usbutils
+python3

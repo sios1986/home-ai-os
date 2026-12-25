@@ -1,0 +1,9 @@
+# Home AI OS — Optional kiosk/touch-panel packages (Debian 13 trixie)
+# Installed only when installer/base-system.sh is run with --profile kiosk.
+
+xserver-xorg
+xfce4
+xfce4-terminal
+lightdm
+chromium
+unclutter

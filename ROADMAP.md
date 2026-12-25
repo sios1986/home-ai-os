@@ -4,8 +4,8 @@ Cronograma objetivo: 24 semanas (sujeto a disponibilidad y evidencia de pruebas)
 
 | Etapa | Nombre | Versión | Semanas | Entregable / Aceptación | Estado |
 |---|---|---|---|---|---|
-| 01 | Entorno de desarrollo | `0.0.1` | 1 | Repositorio reproducible, AI-DLC v11.4, docs base, CI, script dev | En progreso |
-| 02 | Sistema base | `0.0.2` | 1–2 | Debian 13 minimal estable con red y perfil 8 GB | Pendiente |
+| 01 | Entorno de desarrollo | `0.0.1` | 1 | Repositorio reproducible, AI-DLC v11.4, docs base, CI, script dev | Host dev listo (ISO diferida) |
+| 02 | Sistema base | `0.0.2` | 1–2 | Debian 13 minimal estable con red y perfil 8 GB | Scripts listos (pendiente prueba en equipo físico) |
 | 03 | Infraestructura Docker | `0.1.0` | 2–3 | Instalador único con HA, Mosquitto, Node-RED, Caddy y Ollama vacío | Pendiente |
 | 04 | Home AI Core | `0.2.0` | 3–5 | API FastAPI autenticada + SQLite + agente privilegiado + OpenAPI | Pendiente |
 | 05 | Hardware y recursos | `0.2.1` | 5–6 | Detección, métricas y perfiles 8/16/32/64 GB | Pendiente |

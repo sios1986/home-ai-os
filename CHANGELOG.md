@@ -2,6 +2,16 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.0.2] - 2026-12-25
+### Added
+- Plantillas APT Debian 13 (`trixie`): `installer/apt/sources.list.trixie`, `packages-base.txt` (minimal sin escritorio) y `packages-kiosk.txt` (opcional).
+- Configuraciones de red, firewall y perfiles: `installer/config/avahi/homeai.service`, `installer/config/nftables/homeai.nft`, `installer/config/profiles/server.conf` y `kiosk.conf`.
+- Unidad `installer/systemd/homeai-baseline.service`.
+- Script idempotente `installer/base-system.sh` con guarda Debian 13 (`trixie`), `--dry-run`, `--profile server|kiosk`, `--locale`, `--timezone` y `--hostname`.
+- Script de medición base `maintenance/measure-baseline.sh` (texto y `--json`) con fórmula de presupuesto IA `B = max(0, min(0.45*R, R-S-M))`.
+- Suite unitaria `tests/unit/test_stage02_base_system.py` y validación `shellcheck` en `.github/workflows/ci.yml`.
+- Trazabilidad en `aidlc-docs/work-items/WI-002.md` y actualización de evidencia del host de desarrollo en `WI-001.md`.
+
 ## [0.0.1] - 2026-12-25
 ### Added
 - Repositorio Git inicializado en rama `main` con la estructura base de directorios de Home AI OS.

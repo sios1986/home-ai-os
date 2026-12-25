@@ -1,0 +1,12 @@
+[Unit]
+Description=Home AI OS baseline directory and boot check
+After=local-fs.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/env bash -c 'install -d -m 0750 -o homeai -g adm /var/log/homeai && printf "%%s homeai-baseline OK host=%%s kernel=%%s\n" "$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)" "$(hostname)" "$(uname -r)" >> /var/log/homeai/boot-check.log'
+
+[Install]
+WantedBy=multi-user.target

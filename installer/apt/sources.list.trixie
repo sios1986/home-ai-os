@@ -1,0 +1,6 @@
+# Home AI OS — Debian 13 (trixie) pinned APT sources template
+# Applied to /etc/apt/sources.list on target Debian 13 hosts only.
+
+deb https://deb.debian.org/debian trixie main non-free-firmware
+deb https://deb.debian.org/debian trixie-updates main non-free-firmware
+deb https://security.debian.org/debian-security trixie-security main non-free-firmware

@@ -18,7 +18,11 @@ jobs:
           python-version: "3.12"
 
       - name: Validate shell script syntax
-        run: bash -n installer/dev-setup.sh
+        run: |
+          bash -n installer/dev-setup.sh installer/base-system.sh maintenance/measure-baseline.sh
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck installer/dev-setup.sh installer/base-system.sh maintenance/measure-baseline.sh
+          fi
 
       - name: Run unit tests (structure, AI-DLC integrity, hygiene)
         run: python3 -m unittest discover -s tests/unit -v
