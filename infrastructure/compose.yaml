@@ -91,7 +91,7 @@ services:
       start_period: 10s
 
   nodered:
-    image: ${HOMEAI_NODERED_IMAGE:-nodered/node-red:4}
+    image: ${HOMEAI_NODERED_IMAGE:-nodered/node-red:4.1.20-20}
     container_name: homeai-nodered
     restart: unless-stopped
     environment:
@@ -110,7 +110,7 @@ services:
 
   # --- Optional profile: ai (Ollama installed EMPTY; no models downloaded) ---
   ollama:
-    image: ${HOMEAI_OLLAMA_IMAGE:-ollama/ollama:0.6}
+    image: ${HOMEAI_OLLAMA_IMAGE:-ollama/ollama:0.40.26}
     container_name: homeai-ollama
     profiles: ["ai"]
     restart: unless-stopped
@@ -128,7 +128,7 @@ services:
 
   # --- Optional profile: monitoring (restricted / on-demand) ---
   prometheus:
-    image: ${HOMEAI_PROMETHEUS_IMAGE:-prom/prometheus:v3.2}
+    image: ${HOMEAI_PROMETHEUS_IMAGE:-prom/prometheus:v3.17.0}
     container_name: homeai-prometheus
     profiles: ["monitoring"]
     restart: unless-stopped
