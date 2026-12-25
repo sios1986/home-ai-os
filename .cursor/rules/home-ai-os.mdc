@@ -1,0 +1,9 @@
+---
+description: Home AI OS project rules complementing AI-DLC v11.4
+alwaysApply: true
+---
+
+# Home AI OS Workspace Rules
+
+1. Follow root `AGENTS.md` (AI-DLC v11.4) as the canonical workflow contract (Light Tier Preflight, Exact Tier Match, budgets, Completion Gate).
+2. Follow `.agents/rules/home-ai-os.md` for Home AI OS domain guardrails (no secrets/fixed provider URLs, no LLM models in ISO, 8 GB RAM budget and domotics priority, no Docker socket exposed to frontend, no physical disk modifications without approval, stage-by-stage tracking in `PROGRESS.md`, `CHANGELOG.md`, and `aidlc-docs/`).

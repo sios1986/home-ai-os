@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  repo-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate shell script syntax
+        run: bash -n installer/dev-setup.sh
+
+      - name: Run unit tests (structure, AI-DLC integrity, hygiene)
+        run: python3 -m unittest discover -s tests/unit -v
+
+      - name: Verify no forbidden files are tracked
+        run: |
+          if git ls-files | grep -P '(^|/)\.env($|\.(?!example$))|\.(pem|key|p12|pfx|iso|qcow2|img)$'; then
+            echo "Forbidden sensitive or binary artifact tracked in Git!" >&2
+            exit 1
+          fi

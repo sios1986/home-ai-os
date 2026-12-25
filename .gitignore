@@ -1,0 +1,72 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!templates/env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+**/secrets.*
+
+# Local databases & runtime data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/
+runtime/
+backups/
+
+# AI models (never commit downloaded LLM weights)
+models/*
+!models/.gitkeep
+!models/README.md
+
+# ISO & image build artifacts
+*.iso
+*.img
+*.qcow2
+*.vmdk
+*.ova
+*.sha256
+build/
+dist/
+out/
+iso/output/
+iso/work/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Logs & temp
+*.log
+logs/
+tmp/
+*.tmp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/settings.json
+
+# Note: .aidlc/, .agents/, and aidlc-docs/ are intentionally TRACKED in Git
+# as durable AI-DLC methodology and cross-agent traceability artifacts.
