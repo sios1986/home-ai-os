@@ -124,9 +124,14 @@ if [ ! -f "$PASSWD_FILE" ]; then
   printf 'MQTT_USERNAME=%s\nMQTT_PASSWORD=%s\n' "$MQTT_USER" "$MQTT_PASS" > "$CREDS_FILE"
   docker run --rm -v "${DATA_DIR}/mosquitto/config:/mosquitto/config" eclipse-mosquitto:2 \
     mosquitto_passwd -b -c /mosquitto/config/passwd "$MQTT_USER" "$MQTT_PASS"
-  chmod 0640 "$PASSWD_FILE"
   echo "[OK] Mosquitto credentials stored in ${CREDS_FILE} (mode 0600)."
 fi
+
+# Ensure container runtime users can access their bind-mounted data (idempotent)
+chown -R 1000:1000 "${DATA_DIR}/nodered"
+chown -R 1883:1883 "${DATA_DIR}/mosquitto/data"
+chown 1883:1883 "$PASSWD_FILE"
+chmod 0640 "$PASSWD_FILE"
 
 docker compose "${COMPOSE_ARGS[@]}" up -d
 docker compose "${COMPOSE_ARGS[@]}" ps

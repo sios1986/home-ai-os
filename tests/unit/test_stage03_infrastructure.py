@@ -44,9 +44,17 @@ class TestStage03Infrastructure(unittest.TestCase):
         content = (REPO_ROOT / "infrastructure/caddy/Caddyfile").read_text(
             encoding="utf-8"
         )
-        self.assertIn("/healthz", content)
+        self.assertIn("handle /healthz", content)
         self.assertIn("X-Content-Type-Options", content)
         self.assertIn("X-Frame-Options", content)
+
+    def test_deploy_stack_sets_container_ownership(self) -> None:
+        content = (REPO_ROOT / "installer/deploy-stack.sh").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("chown -R 1000:1000", content)
+        self.assertIn("chown -R 1883:1883", content)
+        self.assertIn("chown 1883:1883", content)
 
     def test_scripts_dry_run(self) -> None:
         for script in ("installer/install-docker.sh", "installer/deploy-stack.sh"):

@@ -12,7 +12,9 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 	}
 
-	respond /healthz "OK" 200
+	handle /healthz {
+		respond "OK" 200
+	}
 
 	handle_path /nodered/* {
 		reverse_proxy nodered:1880
