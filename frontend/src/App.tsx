@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, HardwareSummary, SetupStatus } from "./api";
 import { StepIndicator } from "./components/StepIndicator";
+import { Dashboard } from "./Dashboard";
 import { TIMEZONE_GROUPS } from "./data/timezones";
+import { Lang, TEXT } from "./i18n";
 
-const LOGO_URL = `${import.meta.env.BASE_URL}osvn-innova-logo.png`;
+const LOGO_URL = "./osvn-innova-logo.png";
 
 const STEPS = [
   { id: "bootstrap", label: "Acceso" },
@@ -27,6 +29,9 @@ const OPTIONAL_PROTOCOLS = [
 ];
 
 export default function App() {
+  const isDashboardRoute =
+    typeof window !== "undefined" && window.location.pathname.startsWith("/dashboard");
+  const [globalLang, setGlobalLang] = useState<Lang>("es");
   const [status, setStatus] = useState<SetupStatus | null>(null);
   const [token, setToken] = useState<string>("");
   const [currentStep, setCurrentStep] = useState("bootstrap");
@@ -69,6 +74,9 @@ export default function App() {
       .getSetupStatus()
       .then((s) => {
         setStatus(s);
+        if (s.language === "en" || s.language === "es") {
+          setGlobalLang(s.language);
+        }
         setCompletedSteps(s.completed_steps);
         setCurrentStep(s.setup_completed ? "review" : "bootstrap");
       })
@@ -166,6 +174,9 @@ export default function App() {
       const res = await api.saveStep(stepId, data, token);
       setCompletedSteps(res.completed_steps);
       setCurrentStep(res.next_step);
+      if (stepId === "home") {
+        setGlobalLang(String(data.locale || "es-MX").toLowerCase().startsWith("en") ? "en" : "es");
+      }
       if (stepId === "homeassistant") {
         if (haToken && !data.skipped) setHaTokenConfigured(true);
         setHaToken("");
@@ -186,19 +197,28 @@ export default function App() {
       />
       <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-emerald-700">
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-        Home AI OS · Configuración inicial
+        {TEXT[globalLang].setupBadge}
       </span>
       <h1 className="text-3xl sm:text-[34px] font-semibold tracking-tight text-slate-900">
-        Asistente inicial
+        {globalLang === "en" ? "Initial setup" : "Asistente inicial"}
       </h1>
       <p className="mt-2 max-w-md text-sm text-slate-600">{subtitle}</p>
     </header>
   );
 
+  if (isDashboardRoute) {
+    return <Dashboard initialLang={globalLang} onGlobalLangChange={setGlobalLang} />;
+  }
+
   if (status?.setup_completed) {
+    const t = TEXT[globalLang];
     return (
       <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-4 py-12">
-        {renderBrandHeader("Tu servidor doméstico local está listo y protegido.")}
+        {renderBrandHeader(
+          globalLang === "en"
+            ? "Your local home server is ready and protected."
+            : "Tu servidor doméstico local está listo y protegido."
+        )}
         <div className="glass-card p-6 sm:p-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
           <div className="flex items-start gap-3.5">
@@ -212,22 +232,20 @@ export default function App() {
               </svg>
             </div>
             <div>
-              <h2 className="text-xl font-semibold text-slate-900">Configuración completada</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                El alta inicial quedó cerrada de forma segura. Ya puedes entrar a tu panel de
-                domótica y comenzar a usar tu hogar inteligente.
-              </p>
+              <h2 className="text-xl font-semibold text-slate-900">{t.setupDoneTitle}</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{t.setupDoneBody}</p>
             </div>
           </div>
-          <div className="mt-6">
-            <a href="/" className="btn-primary flex w-full items-center justify-center">
-              Ir a Home Assistant →
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a href="/dashboard/" className="btn-primary flex items-center justify-center">
+              {t.openDashboard}
+            </a>
+            <a href="/" className="btn-secondary flex items-center justify-center">
+              {t.openHA}
             </a>
           </div>
         </div>
-        <footer className="mt-7 text-center text-xs text-slate-600">
-          OSVN INNOVA · Local-first · Privado · Sin terminal
-        </footer>
+        <footer className="mt-7 text-center text-xs text-slate-600">{t.footer}</footer>
       </main>
     );
   }

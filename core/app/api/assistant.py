@@ -40,6 +40,9 @@ class ConfirmRequest(BaseModel):
 def _resolve_language(conn: sqlite3.Connection, requested: str | None) -> str:
     if requested:
         return normalize_lang(requested)
+    setting_row = conn.execute("SELECT value_json FROM settings WHERE key = 'ui_language'").fetchone()
+    if setting_row is not None:
+        return normalize_lang(str(json.loads(setting_row["value_json"])))
     row = conn.execute("SELECT data_json FROM setup_state WHERE id = 1").fetchone()
     if row is not None:
         data = json.loads(row["data_json"])
@@ -317,3 +320,64 @@ def confirm_action(
 
     assert denied_detail is not None
     raise HTTPException(status_code=denied_code, detail=denied_detail)
+
+
+class DirectActionRequest(BaseModel):
+    entity_id: str = Field(min_length=3, max_length=128)
+    service: str = Field(min_length=2, max_length=32)
+    language: str | None = None
+
+
+@router.post("/action")
+def direct_entity_action(
+    payload: DirectActionRequest,
+    request: Request,
+    user: AuthenticatedUser = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Execute a Dashboard card action strictly through ActionEngine (with confirmation for sensitive entities)."""
+    backend = request.app.state.domotics_backend
+    engine: ActionEngine = request.app.state.action_engine
+    ent = backend.get_state(payload.entity_id)
+    if ent is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Entity not found")
+    domain = str(ent.get("domain") or payload.entity_id.split(".", 1)[0])
+    is_sensitive = domain == "lock" or payload.entity_id == "group.all_lights"
+
+    with request.app.state.db.session() as conn:
+        lang = _resolve_language(conn, payload.language)
+        if is_sensitive:
+            action = {"domain": domain, "service": payload.service, "entity_id": payload.entity_id}
+            c_token, expires_at = engine.create_confirmation(conn, user_id=user.id, action=action)
+            label = _entity_label(ent, lang)
+            msg = (
+                f"Confirm sensitive action ({payload.service} on {label})."
+                if lang == "en"
+                else f"Confirma la acción sensible ({payload.service} en {label})."
+            )
+            record_audit(
+                conn,
+                actor_user_id=user.id,
+                actor_role=user.role,
+                action="assistant.confirmation_requested",
+                target=payload.entity_id,
+                result="pending",
+            )
+            return {
+                "status": "requires_confirmation",
+                "language": lang,
+                "confirmation_token": c_token,
+                "expires_at": expires_at,
+                "action": action,
+                "message": msg,
+            }
+
+        res = engine.execute_verified(
+            conn,
+            user_id=user.id,
+            user_role=user.role,
+            domain=domain,
+            service=payload.service,
+            entity_id=payload.entity_id,
+            language=lang,
+        )
+        return {"status": "ok" if res["verified"] else "unverified", "language": lang, **res}

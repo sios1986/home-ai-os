@@ -13,7 +13,7 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "Home AI Core"
-    app_version: str = "0.5.0"
+    app_version: str = "0.6.0"
     domotics_mode: str = "mock"  # mock | homeassistant
     data_dir: Path = Path("/var/lib/homeai/core")
     import_dir: Path = Path("/var/lib/homeai/imports")

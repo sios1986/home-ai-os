@@ -56,7 +56,7 @@ def _is_bootstrap_completed(conn: sqlite3.Connection) -> bool:
 
 @router.get("/status")
 def setup_status(request: Request) -> dict[str, object]:
-    """Public status endpoint exposing progress flags only (never secrets)."""
+    """Public status endpoint exposing progress flags and global UI language only (never secrets)."""
     with request.app.state.db.session() as conn:
         row = _ensure_setup_row(conn)
         boot_done = _is_bootstrap_completed(conn)
@@ -66,12 +66,23 @@ def setup_status(request: Request) -> dict[str, object]:
         current_step = row["current_step"]
         if boot_done and current_step == "bootstrap":
             current_step = "home"
+
+        lang_row = conn.execute("SELECT value_json FROM settings WHERE key = 'ui_language'").fetchone()
+        if lang_row is not None:
+            raw_lang = str(json.loads(lang_row["value_json"]))
+        else:
+            home_data = json.loads(row["data_json"]).get("home") or {}
+            raw_lang = str(home_data.get("locale") or "es-MX")
+        language = "en" if raw_lang.lower().startswith("en") else "es"
+
         return {
             "bootstrap_completed": boot_done,
             "setup_completed": row["completed_at"] is not None,
             "current_step": current_step,
             "completed_steps": completed_steps,
             "steps": list(SETUP_STEPS),
+            "language": language,
+            "locale": raw_lang,
         }
 
 
@@ -195,6 +206,18 @@ def save_step(
                 details={"reason": denied_reason},
             )
         else:
+            if step_id == "home":
+                conn.execute(
+                    """
+                    INSERT INTO settings (key, value_json, updated_by, updated_at)
+                    VALUES ('ui_language', ?, ?, ?)
+                    ON CONFLICT(key) DO UPDATE SET
+                        value_json = excluded.value_json,
+                        updated_by = excluded.updated_by,
+                        updated_at = excluded.updated_at
+                    """,
+                    (json.dumps(sanitized["locale"]), admin.id, utc_now_iso()),
+                )
             for sec_name, sec_value in secret_writes:
                 request.app.state.secrets_store.set_secret(conn, sec_name, sec_value, admin.id)
 

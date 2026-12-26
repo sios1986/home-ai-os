@@ -27,6 +27,13 @@
 		file_server
 	}
 
+	redir /dashboard /dashboard/ 308
+	handle_path /dashboard/* {
+		root * /srv/homeai-frontend
+		try_files {path} /index.html
+		file_server
+	}
+
 	handle_path /nodered/* {
 		reverse_proxy nodered:1880
 	}

@@ -90,3 +90,40 @@ def put_secret(
             result="ok",
         )
     return {"name": name, "stored": True, "masked": True}
+
+
+class LanguageUpdateRequest(BaseModel):
+    language: str = Field(min_length=2, max_length=16)
+
+
+@router.put("/settings/global/language")
+def set_global_language(
+    payload: LanguageUpdateRequest,
+    request: Request,
+    admin: AuthenticatedUser = Depends(require_roles("administrador")),
+) -> dict[str, str]:
+    short = payload.language.strip().lower().split("-")[0].split("_")[0]
+    norm = "en" if short == "en" else "es"
+    locale_val = "en-US" if norm == "en" else "es-MX"
+    with request.app.state.db.session() as conn:
+        conn.execute(
+            """
+            INSERT INTO settings (key, value_json, updated_by, updated_at)
+            VALUES ('ui_language', ?, ?, ?)
+            ON CONFLICT(key) DO UPDATE SET
+                value_json = excluded.value_json,
+                updated_by = excluded.updated_by,
+                updated_at = excluded.updated_at
+            """,
+            (json.dumps(locale_val), admin.id, utc_now_iso()),
+        )
+        record_audit(
+            conn,
+            actor_user_id=admin.id,
+            actor_role=admin.role,
+            action="settings.language.update",
+            target="ui_language",
+            result="ok",
+            details={"language": norm, "locale": locale_val},
+        )
+    return {"language": norm, "locale": locale_val}

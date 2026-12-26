@@ -1,0 +1,17 @@
+{
+  "name": "Home AI OS — OSVN INNOVA",
+  "short_name": "Home AI OS",
+  "description": "Control local y privado de tu hogar inteligente (OSVN INNOVA).",
+  "start_url": "/dashboard/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#d8e0e8",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "./osvn-innova-logo.png",
+      "sizes": "1446x253",
+      "type": "image/png"
+    }
+  ]
+}

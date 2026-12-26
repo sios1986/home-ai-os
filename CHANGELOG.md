@@ -2,6 +2,14 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-26
+### Added
+- **Dashboard unificado y PWA (`frontend/src/Dashboard.tsx`, `i18n.ts`, `public/manifest.webmanifest`):** identidad OSVN INNOVA en gris pizarra suave (`#D8E0E8`) + tema oscuro opcional, modo kiosco (fullscreen), habitaciones/escenas en tiempo real (*polling* 5 s), chat seguro con confirmación de 2 pasos, sección de cámaras compatibles ONVIF/RTSP, panel avanzado protegido por roles y enlaces a Home Assistant (`/`) y Node-RED (`/nodered/`).
+- **Idioma global sincronizado (`es`/`en`):** `PUT /api/v1/settings/global/language`, reflejado públicamente en `GET /api/v1/setup/status` y enlazado con `setup_state.home.locale` para unificar Setup, Dashboard y Asistente.
+- **Acción verificada de tarjetas (`POST /api/v1/assistant/action`):** pasa obligatoriamente por `ActionEngine` (con verificación real y confirmación de 2 pasos en cerraduras).
+- **Caddy dual-route:** `/setup/` y `/dashboard/` sirven el mismo `frontend/dist` (`base: "./"`), sin contenedor extra.
+- **Pruebas:** `tests/unit/test_stage11_dashboard.py` (55/55 OK) y trazabilidad en `aidlc-docs/work-items/WI-011.md`.
+
 ## [0.5.0] - 2026-12-26
 ### Added
 - **Catálogo modular de integraciones (`integrations/`):** 11 fabricantes (`tuya`, `smart_life`, `sonoff`, `tapo`, `shelly`, `hue`, `aqara`, `xiaomi`, `ikea`, `alexa`, `google_home`) y 6 protocolos (`zigbee2mqtt`, `zwave_js`, `matter`, `thread`, `bluetooth`, `onvif_rtsp`) con notas bilingües `es`/`en`, matriz de compatibilidad (`COMPATIBILITY.md`) y detector de controladores USB/radio de solo lectura (`manager.py`).
