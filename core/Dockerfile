@@ -20,6 +20,7 @@ RUN groupadd --system --gid 1000 homeai && useradd --system --uid 1000 --gid hom
 COPY core/app ./app
 COPY core/agent ./agent
 COPY hardware ./hardware
+COPY intelligence ./intelligence
 
 USER homeai
 

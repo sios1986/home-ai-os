@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from agent.service import AgentBackend, build_agent_backend
-from app.api import audit, auth, hardware, health, integrations, services, settings as settings_api, setup, users
+from app.api import audit, auth, hardware, health, integrations, models, services, settings as settings_api, setup, users
 from app.config import Settings, load_settings
 from app.db.database import Database
 from app.db.migrations import run_migrations, seed_default_services
@@ -75,6 +75,7 @@ def create_app(
     application.include_router(settings_api.router, prefix=prefix)
     application.include_router(services.router, prefix=prefix)
     application.include_router(hardware.router, prefix=prefix)
+    application.include_router(models.router, prefix=prefix)
     application.include_router(setup.router, prefix=prefix)
     application.include_router(integrations.router, prefix=prefix)
     application.include_router(audit.router, prefix=prefix)

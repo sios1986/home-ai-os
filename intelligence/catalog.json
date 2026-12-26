@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-25",
+  "note": "Metadata catalog only. No LLM weights are stored in Git or ISO images.",
+  "models": [
+    {
+      "id": "qwen2.5-1.5b-instruct",
+      "display_name": "Qwen 2.5 1.5B Instruct",
+      "ollama_tag": "qwen2.5:1.5b-instruct",
+      "license": "Apache-2.0",
+      "commercial_ok": true,
+      "languages": ["es", "en", "multilingual"],
+      "supports_tools": true,
+      "min_ram_gb": 8,
+      "estimated_ram_mb": 1700,
+      "size_gb": 1.0,
+      "recommended_profiles": ["8gb", "16gb"],
+      "notes": "Ligero y estable para perfil base de 8 GB con soporte básico de herramientas."
+    },
+    {
+      "id": "llama3.2-3b-instruct",
+      "display_name": "Llama 3.2 3B Instruct",
+      "ollama_tag": "llama3.2:3b-instruct",
+      "license": "Llama-3.2-Community",
+      "commercial_ok": true,
+      "languages": ["es", "en"],
+      "supports_tools": true,
+      "min_ram_gb": 8,
+      "estimated_ram_mb": 2600,
+      "size_gb": 2.0,
+      "recommended_profiles": ["8gb", "16gb"],
+      "notes": "Buen equilibrio español/inglés para 8 GB cuando el presupuesto B >= 2.6 GiB."
+    },
+    {
+      "id": "qwen2.5-3b-instruct",
+      "display_name": "Qwen 2.5 3B Instruct",
+      "ollama_tag": "qwen2.5:3b-instruct",
+      "license": "Qwen-Research",
+      "commercial_ok": false,
+      "languages": ["es", "en", "multilingual"],
+      "supports_tools": true,
+      "min_ram_gb": 8,
+      "estimated_ram_mb": 2800,
+      "size_gb": 1.9,
+      "recommended_profiles": ["8gb", "16gb"],
+      "notes": "Revisar licencia antes de distribución comercial."
+    },
+    {
+      "id": "qwen2.5-7b-instruct",
+      "display_name": "Qwen 2.5 7B Instruct",
+      "ollama_tag": "qwen2.5:7b-instruct",
+      "license": "Apache-2.0",
+      "commercial_ok": true,
+      "languages": ["es", "en", "multilingual"],
+      "supports_tools": true,
+      "min_ram_gb": 16,
+      "estimated_ram_mb": 5600,
+      "size_gb": 4.7,
+      "recommended_profiles": ["16gb", "32gb", "64gb"],
+      "notes": "Recomendado a partir de 16 GB; excede el margen seguro en equipos de 8 GB."
+    },
+    {
+      "id": "llama3.1-8b-instruct",
+      "display_name": "Llama 3.1 8B Instruct",
+      "ollama_tag": "llama3.1:8b-instruct",
+      "license": "Llama-3.1-Community",
+      "commercial_ok": true,
+      "languages": ["es", "en"],
+      "supports_tools": true,
+      "min_ram_gb": 16,
+      "estimated_ram_mb": 6000,
+      "size_gb": 4.9,
+      "recommended_profiles": ["16gb", "32gb", "64gb"],
+      "notes": "Alta precisión en comandos complejos para perfiles 16/32/64 GB."
+    },
+    {
+      "id": "qwen2.5-14b-instruct",
+      "display_name": "Qwen 2.5 14B Instruct",
+      "ollama_tag": "qwen2.5:14b-instruct",
+      "license": "Apache-2.0",
+      "commercial_ok": true,
+      "languages": ["es", "en", "multilingual"],
+      "supports_tools": true,
+      "min_ram_gb": 32,
+      "estimated_ram_mb": 10500,
+      "size_gb": 9.0,
+      "recommended_profiles": ["32gb", "64gb"],
+      "notes": "Perfil avanzado de 32 GB o superior."
+    }
+  ]
+}

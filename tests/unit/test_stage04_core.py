@@ -88,6 +88,7 @@ class TestStage04CoreStaticAndSecurity(unittest.TestCase):
             self.assertIn("001_initial_schema", first)
             self.assertIn("002_hardware_samples", first)
             self.assertIn("003_setup_state", first)
+            self.assertIn("004_model_manager", first)
             self.assertEqual(second, [])
             self.assertGreaterEqual(count, 8)
 

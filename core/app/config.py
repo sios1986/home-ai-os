@@ -13,8 +13,9 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "Home AI Core"
-    app_version: str = "0.3.0"
+    app_version: str = "0.4.0"
     data_dir: Path = Path("/var/lib/homeai/core")
+    import_dir: Path = Path("/var/lib/homeai/imports")
     db_path: Path | None = None
     secret_key_file: Path | None = None
     pairing_code_file: Path | None = None
@@ -49,6 +50,7 @@ class Settings:
 
 def load_settings() -> Settings:
     data_dir = Path(os.environ.get("HOMEAI_DATA_DIR", "/var/lib/homeai/core"))
+    import_dir = Path(os.environ.get("HOMEAI_IMPORT_DIR", "/var/lib/homeai/imports"))
     db_raw = os.environ.get("HOMEAI_DB_PATH", "").strip()
     key_raw = os.environ.get("HOMEAI_SECRET_KEY_FILE", "").strip()
     pair_raw = os.environ.get("HOMEAI_PAIRING_CODE_FILE", "").strip()
@@ -57,6 +59,7 @@ def load_settings() -> Settings:
 
     return Settings(
         data_dir=data_dir,
+        import_dir=import_dir,
         db_path=Path(db_raw) if db_raw else None,
         secret_key_file=Path(key_raw) if key_raw else None,
         pairing_code_file=Path(pair_raw) if pair_raw else None,

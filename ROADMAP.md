@@ -10,7 +10,7 @@ Cronograma objetivo: 24 semanas (sujeto a disponibilidad y evidencia de pruebas)
 | 04 | Home AI Core | `0.2.0` | 3–5 | API FastAPI autenticada + SQLite + agente privilegiado + OpenAPI | Completado (verificado en vivo con Docker y Caddy) |
 | 05 | Hardware y recursos | `0.2.1` | 5–6 | Detección, métricas y perfiles 8/16/32/64 GB | Completado (34/34 tests OK; verificado en vivo en Docker + Caddy) |
 | 06 | Asistente inicial | `0.3.0` | 6–7 | Configuración completa desde celular sin terminal | Completado (37/37 tests OK, `dist/` OK, verificado en vivo `/setup/`) |
-| 07 | Model Manager | `0.4.0` | 7–9 | Selección segura, descarga, benchmark, reversión en 8 GB | Pendiente |
+| 07 | Model Manager | `0.4.0` | 7–9 | Selección segura, descarga, benchmark, reversión en 8 GB | Completado (42/42 tests OK; verificado en vivo en Docker + Caddy) |
 | 08 | IA externa | `0.4.1` | 9–10 | Proveedores configurables desde navegador, fallback y privacidad | Pendiente |
 | 09 | Conversación y acciones | `0.4.2` | 10–12 | Acciones correctas y autorizadas sin inventar resultados | Pendiente |
 | 10 | Integraciones | `0.5.0` | 12–14 | Catálogo modular bajo demanda sin afectar otros servicios | Pendiente |

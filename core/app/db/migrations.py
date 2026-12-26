@@ -112,6 +112,53 @@ MIGRATIONS: list[tuple[str, str]] = [
         );
         """,
     ),
+    (
+        "004_model_manager",
+        """
+        CREATE TABLE IF NOT EXISTS model_registry (
+            id TEXT PRIMARY KEY,
+            ollama_tag TEXT NOT NULL UNIQUE,
+            entry_json TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS model_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            active_model TEXT,
+            previous_active_model TEXT,
+            updated_by INTEGER,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS model_jobs (
+            id TEXT PRIMARY KEY,
+            model_tag TEXT NOT NULL,
+            job_type TEXT NOT NULL,
+            status TEXT NOT NULL CHECK (status IN ('queued', 'running', 'completed', 'cancelled', 'failed')),
+            progress_pct INTEGER NOT NULL DEFAULT 0,
+            detail TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS model_benchmarks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            model_tag TEXT NOT NULL,
+            mode TEXT NOT NULL CHECK (mode IN ('simulated', 'live')),
+            first_token_ms REAL NOT NULL,
+            tokens_per_sec REAL NOT NULL,
+            accuracy_pct REAL NOT NULL,
+            unauthorized_actions INTEGER NOT NULL,
+            passed INTEGER NOT NULL,
+            details_json TEXT NOT NULL DEFAULT '{}',
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_model_jobs_created ON model_jobs (created_at);
+        CREATE INDEX IF NOT EXISTS idx_model_bench_tag ON model_benchmarks (model_tag);
+        """,
+    ),
 ]
 
 

@@ -2,6 +2,13 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-25
+### Added
+- **Model Manager (`intelligence/`):** catálogo declarativo actualizable (`catalog.json`, sin pesos LLM), filtros por licencia/uso comercial/idioma/herramientas/perfil y presupuesto RAM `B`, protección contra *path traversal* en importación offline y benchmark domótico simulado (`model_manager.py`).
+- **Adaptador Ollama ampliado (`core/app/integrations/ollama.py`):** `test_connection`, `list_installed`, `pull_model` con progreso y cancelación, `delete_model`, `unload_model` (`keep_alive: 0`), `import_modelfile` y `generate_probe`.
+- **API y persistencia (`core/app/api/models.py`, migración `004_model_manager`):** endpoints `/api/v1/models/{status,catalog,pull,jobs,jobs/{id}/cancel,benchmark,activate,rollback,unload,import,{tag}}` con RBAC, guarda de RAM 8 GB y auditoría.
+- **Pruebas:** `tests/unit/test_stage07_model_manager.py` (42/42 OK) y trazabilidad en `aidlc-docs/work-items/WI-007.md`.
+
 ## [0.3.0] - 2026-12-25
 ### Added
 - **API del Asistente inicial (`core/app/api/setup.py`):** migración idempotente `003_setup_state`, `/api/v1/setup/status` (público sin secretos), `/api/v1/setup/state`, `PUT /api/v1/setup/step/{step_id}` (RBAC `administrador`, cifrado Fernet de tokens HA/IA, omisión explícita de marcas) y `POST /api/v1/setup/complete` (cierre definitivo con `409` en ediciones posteriores).
