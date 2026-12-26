@@ -1,0 +1,131 @@
+"""Idempotent versioned SQLite schema migrations."""
+
+from __future__ import annotations
+
+import sqlite3
+from datetime import datetime, timezone
+
+MIGRATIONS: list[tuple[str, str]] = [
+    (
+        "001_initial_schema",
+        """
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            role TEXT NOT NULL CHECK (role IN ('usuario', 'administrador', 'tecnico')),
+            password_hash TEXT NOT NULL,
+            is_active INTEGER NOT NULL DEFAULT 1,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS sessions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            token_hash TEXT NOT NULL UNIQUE,
+            expires_at TEXT NOT NULL,
+            revoked_at TEXT,
+            created_at TEXT NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS settings (
+            key TEXT PRIMARY KEY,
+            value_json TEXT NOT NULL,
+            updated_by INTEGER,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS secrets (
+            name TEXT PRIMARY KEY,
+            ciphertext TEXT NOT NULL,
+            updated_by INTEGER,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS services (
+            name TEXT PRIMARY KEY,
+            kind TEXT NOT NULL,
+            endpoint TEXT NOT NULL DEFAULT '',
+            enabled INTEGER NOT NULL DEFAULT 1,
+            status TEXT NOT NULL DEFAULT 'unknown',
+            last_checked_at TEXT,
+            meta_json TEXT NOT NULL DEFAULT '{}'
+        );
+
+        CREATE TABLE IF NOT EXISTS audit_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            actor_user_id INTEGER,
+            actor_role TEXT NOT NULL,
+            action TEXT NOT NULL,
+            target TEXT NOT NULL,
+            result TEXT NOT NULL,
+            details_json TEXT NOT NULL DEFAULT '{}',
+            created_at TEXT NOT NULL,
+            FOREIGN KEY (actor_user_id) REFERENCES users (id) ON DELETE SET NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS bootstrap_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            pairing_code_hash TEXT NOT NULL,
+            completed_at TEXT
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id);
+        CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log (created_at);
+        """,
+    ),
+]
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def run_migrations(conn: sqlite3.Connection) -> list[str]:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS schema_migrations (
+            version TEXT PRIMARY KEY,
+            applied_at TEXT NOT NULL
+        );
+        """
+    )
+    applied = {
+        row["version"]
+        for row in conn.execute("SELECT version FROM schema_migrations").fetchall()
+    }
+    newly_applied: list[str] = []
+    for version, sql in MIGRATIONS:
+        if version in applied:
+            continue
+        conn.executescript(sql)
+        conn.execute(
+            "INSERT INTO schema_migrations (version, applied_at) VALUES (?, ?)",
+            (version, utc_now_iso()),
+        )
+        newly_applied.append(version)
+    return newly_applied
+
+
+def seed_default_services(conn: sqlite3.Connection) -> None:
+    defaults = [
+        ("caddy", "edge", "http://caddy:80", 1, "unknown", "{}"),
+        ("homeassistant", "domotics", "http://homeassistant:8123", 1, "unknown", "{}"),
+        ("mosquitto", "mqtt", "mqtt://mosquitto:1883", 1, "unknown", "{}"),
+        ("nodered", "automation", "http://nodered:1880", 1, "unknown", "{}"),
+        ("ollama", "ai", "http://ollama:11434", 0, "disabled", '{"optional_profile":"ai"}'),
+        ("prometheus", "monitoring", "http://prometheus:9090", 0, "disabled", '{"optional_profile":"monitoring"}'),
+        ("grafana", "monitoring", "http://grafana:3000", 0, "disabled", '{"optional_profile":"monitoring"}'),
+        ("zigbee2mqtt", "protocol", "", 0, "disabled", '{"optional_profile":"protocols"}'),
+    ]
+    for name, kind, endpoint, enabled, status, meta in defaults:
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO services (name, kind, endpoint, enabled, status, meta_json)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (name, kind, endpoint, enabled, status, meta),
+        )

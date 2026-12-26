@@ -2,6 +2,17 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-25
+### Added
+- **Home AI Core (`core/`):** aplicación FastAPI (`app/main.py`) con configuración por variables de entorno (`app/config.py`), `Dockerfile` no-root y `requirements.txt` fijados.
+- **SQLite + migraciones (`core/app/db/`):** esquema idempotente (`schema_migrations`) con `users`, `sessions`, `settings`, `secrets`, `services`, `audit_log` y `bootstrap_state` más catálogo inicial de servicios.
+- **Seguridad y RBAC (`core/app/security/`):** contraseñas con `scrypt`, tokens de sesión opacos (SHA-256 en DB), bootstrap único con `pairing.code`, roles `usuario`/`administrador`/`tecnico` y secretos cifrados en reposo con Fernet.
+- **Agente privilegiado (`core/agent/`):** política de lista blanca (`service.list`, `service.status`, `service.restart`, `system.health`) con `MockAgentBackend` por defecto y `HttpAgentBackend` aislado; `homeai-core` nunca monta `/var/run/docker.sock`.
+- **Adaptadores (`core/app/integrations/`):** clientes para Home Assistant, Mosquitto (MQTT) y Ollama opcional con degradación limpia.
+- **API v1 y auditoría (`core/app/api/`):** endpoints `/api/v1/healthz`, `/auth/*`, `/users`, `/settings`, `/secrets`, `/services`, `/integrations/status`, `/audit` y OpenAPI automático.
+- Integración de `core` en `infrastructure/compose.yaml`, `infrastructure/caddy/Caddyfile` (`/api/*`) e `infrastructure/.env.example`.
+- Pruebas `tests/unit/test_stage04_core.py`, `core/README.md` y trazabilidad en `aidlc-docs/work-items/WI-004.md`.
+
 ## [0.1.0] - 2026-12-25
 ### Added
 - Infraestructura Docker Compose (`infrastructure/compose.yaml`) con redes `homeai_edge` y `homeai_internal`, imágenes fijadas (sin `:latest`), healthchecks, `restart: unless-stopped`, límites de RAM para perfil 8 GB y sin montar `/var/run/docker.sock`.

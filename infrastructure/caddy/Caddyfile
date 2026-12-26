@@ -16,6 +16,10 @@
 		respond "OK" 200
 	}
 
+	handle /api/* {
+		reverse_proxy core:8000
+	}
+
 	handle_path /nodered/* {
 		reverse_proxy nodered:1880
 	}

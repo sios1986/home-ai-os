@@ -53,6 +53,34 @@ services:
         condition: service_started
       nodered:
         condition: service_started
+      core:
+        condition: service_started
+
+  core:
+    build:
+      context: ../core
+      dockerfile: Dockerfile
+    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.2.0}
+    container_name: homeai-core
+    restart: unless-stopped
+    environment:
+      - HOMEAI_DATA_DIR=/var/lib/homeai/core
+      - HOMEAI_HA_URL=http://homeassistant:8123
+      - HOMEAI_MQTT_HOST=mosquitto
+      - HOMEAI_MQTT_PORT=1883
+      - HOMEAI_OLLAMA_URL=${HOMEAI_OLLAMA_URL:-}
+      - HOMEAI_AGENT_MODE=${HOMEAI_AGENT_MODE:-mock}
+    volumes:
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/core:/var/lib/homeai/core
+    networks:
+      - homeai_internal
+    mem_limit: ${HOMEAI_CORE_MEM_LIMIT:-256m}
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/healthz', timeout=3)\" || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
   homeassistant:
     image: ${HOMEAI_HA_IMAGE:-ghcr.io/home-assistant/home-assistant:stable}
