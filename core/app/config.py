@@ -13,7 +13,7 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "Home AI Core"
-    app_version: str = "0.2.1"
+    app_version: str = "0.3.0"
     data_dir: Path = Path("/var/lib/homeai/core")
     db_path: Path | None = None
     secret_key_file: Path | None = None

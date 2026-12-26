@@ -97,6 +97,21 @@ MIGRATIONS: list[tuple[str, str]] = [
         CREATE INDEX IF NOT EXISTS idx_hw_samples_created ON hardware_samples (created_at);
         """,
     ),
+    (
+        "003_setup_state",
+        """
+        CREATE TABLE IF NOT EXISTS setup_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            current_step TEXT NOT NULL DEFAULT 'bootstrap',
+            completed_steps_json TEXT NOT NULL DEFAULT '[]',
+            data_json TEXT NOT NULL DEFAULT '{}',
+            completed_at TEXT,
+            updated_by INTEGER,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+        );
+        """,
+    ),
 ]
 
 

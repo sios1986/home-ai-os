@@ -133,6 +133,26 @@ chown -R 1883:1883 "${DATA_DIR}/mosquitto/data"
 chown 1883:1883 "$PASSWD_FILE"
 chmod 0640 "$PASSWD_FILE"
 
+# Seed Home Assistant config BEFORE first boot so HA 2026.8+ imports trusted_proxies into .storage/http
+HA_CONFIG="${DATA_DIR}/homeassistant/configuration.yaml"
+HA_TEMPLATE="${REPO_ROOT}/infrastructure/homeassistant/configuration.yaml"
+if [ ! -f "$HA_CONFIG" ] && [ -f "$HA_TEMPLATE" ]; then
+  cp "$HA_TEMPLATE" "$HA_CONFIG"
+  echo "[OK] Seeded ${HA_CONFIG} with trusted_proxies for Caddy."
+elif [ -f "$HA_CONFIG" ] && ! grep -q "use_x_forwarded_for:" "$HA_CONFIG"; then
+  cat >> "$HA_CONFIG" <<'EOF'
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 10.0.0.0/8
+    - 127.0.0.1
+EOF
+  echo "[OK] Added trusted_proxies for Caddy in ${HA_CONFIG}."
+fi
+
 docker compose "${COMPOSE_ARGS[@]}" up -d
 docker compose "${COMPOSE_ARGS[@]}" ps
 echo "Done."

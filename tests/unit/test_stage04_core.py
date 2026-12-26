@@ -65,7 +65,7 @@ class TestStage04CoreStaticAndSecurity(unittest.TestCase):
         deploy = (REPO_ROOT / "installer/deploy-stack.sh").read_text(encoding="utf-8")
         self.assertIn("container_name: homeai-core", non_comment)
         self.assertNotIn("/var/run/docker.sock", non_comment)
-        self.assertIn("handle /api/*", caddy)
+        self.assertIn("handle /api/v1/*", caddy)
         self.assertIn("reverse_proxy core:8000", caddy)
         self.assertIn("--uid 1000", dockerfile)
         self.assertIn('"${DATA_DIR}/core"', deploy)
@@ -87,6 +87,7 @@ class TestStage04CoreStaticAndSecurity(unittest.TestCase):
                 count = conn.execute("SELECT COUNT(*) AS c FROM services").fetchone()["c"]
             self.assertIn("001_initial_schema", first)
             self.assertIn("002_hardware_samples", first)
+            self.assertIn("003_setup_state", first)
             self.assertEqual(second, [])
             self.assertGreaterEqual(count, 8)
 

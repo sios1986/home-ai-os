@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #d8e0e8;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 15%, rgba(14, 165, 233, 0.14), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 10% 88%, rgba(16, 185, 129, 0.1), transparent 60%),
+    radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-3xl border border-slate-300/80 bg-slate-50/90 backdrop-blur-2xl;
+    box-shadow:
+      0 24px 64px -20px rgba(15, 23, 42, 0.18),
+      0 4px 16px -4px rgba(15, 23, 42, 0.08),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .field-input {
+    @apply w-full min-h-[46px] rounded-2xl border border-slate-300 bg-white/95 px-4 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition;
+    @apply focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15;
+  }
+
+  .btn-primary {
+    @apply min-h-[46px] rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 px-5 text-sm font-semibold text-white shadow-lg shadow-emerald-700/20 transition;
+    @apply hover:brightness-105 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply min-h-[46px] rounded-2xl border border-slate-300 bg-slate-100/90 px-4 text-sm font-medium text-slate-700 transition;
+    @apply hover:bg-slate-200/80 hover:border-slate-400/70 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none;
+  }
+}

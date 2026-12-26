@@ -36,6 +36,7 @@ services:
       - "${HOMEAI_HTTPS_PORT:-443}:443"
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${HOMEAI_FRONTEND_DIST:-../frontend/dist}:/srv/homeai-frontend:ro
       - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/caddy/data:/data
       - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/caddy/config:/config
     networks:
@@ -60,7 +61,7 @@ services:
     build:
       context: ..
       dockerfile: core/Dockerfile
-    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.2.1}
+    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.3.0}
     container_name: homeai-core
     restart: unless-stopped
     environment:

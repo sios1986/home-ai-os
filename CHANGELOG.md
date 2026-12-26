@@ -2,6 +2,13 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-25
+### Added
+- **API del Asistente inicial (`core/app/api/setup.py`):** migración idempotente `003_setup_state`, `/api/v1/setup/status` (público sin secretos), `/api/v1/setup/state`, `PUT /api/v1/setup/step/{step_id}` (RBAC `administrador`, cifrado Fernet de tokens HA/IA, omisión explícita de marcas) y `POST /api/v1/setup/complete` (cierre definitivo con `409` en ediciones posteriores).
+- **Frontend mobile-first (`frontend/`):** React 18 + TypeScript + Tailwind CSS + Vite con 8 pasos (`bootstrap`, `home`, `network`, `hardware`, `homeassistant`, `ai`, `brands`, `review`), guardado incremental y reanudación de progreso, sin `localStorage` ni URLs externas fijas ni acceso a Docker socket.
+- **Integración Caddy/Compose:** ruta `/setup/*` sirviendo estáticos (`frontend/dist`) directamente desde `homeai-caddy` sin contenedor adicional.
+- **Pruebas:** `tests/unit/test_stage06_setup.py` (37/37 OK) y trazabilidad en `aidlc-docs/work-items/WI-006.md`.
+
 ## [0.2.1] - 2026-12-25
 ### Added
 - **Módulo de hardware (`hardware/`):** detector de solo lectura (`detector.py`: CPU, arquitectura, RAM/swap/PSI, GPU, disco, red, USB, temperatura), perfiles `8gb`/`16gb`/`32gb`/`64gb` con fórmula de presupuesto IA y evaluador de presión con prioridad domótica (`profiles.py`), CLI (`cli.py`) y `README.md` (solo stdlib Python).
