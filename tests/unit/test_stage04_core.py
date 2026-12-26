@@ -85,7 +85,8 @@ class TestStage04CoreStaticAndSecurity(unittest.TestCase):
                 seed_default_services(conn)
                 second = run_migrations(conn)
                 count = conn.execute("SELECT COUNT(*) AS c FROM services").fetchone()["c"]
-            self.assertEqual(first, ["001_initial_schema"])
+            self.assertIn("001_initial_schema", first)
+            self.assertIn("002_hardware_samples", first)
             self.assertEqual(second, [])
             self.assertGreaterEqual(count, 8)
 
@@ -147,7 +148,8 @@ class TestStage04CoreAPI(unittest.TestCase):
                 # 1. Public healthz and OpenAPI
                 r = client.get("/api/v1/healthz")
                 self.assertEqual(r.status_code, 200)
-                self.assertEqual(r.json()["version"], "0.2.0")
+                expected_version = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
+                self.assertEqual(r.json()["version"], expected_version)
                 openapi = client.get("/openapi.json")
                 self.assertEqual(openapi.status_code, 200)
                 self.assertIn("/api/v1/auth/bootstrap", openapi.json()["paths"])

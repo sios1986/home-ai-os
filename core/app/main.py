@@ -5,11 +5,11 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from agent.service import AgentBackend, build_agent_backend
-from app.api import audit, auth, health, integrations, services, settings as settings_api, users
+from app.api import audit, auth, hardware, health, integrations, services, settings as settings_api, users
 from app.config import Settings, load_settings
 from app.db.database import Database
 from app.db.migrations import run_migrations, seed_default_services
@@ -65,13 +65,8 @@ def create_app(
             allow_headers=["Authorization", "Content-Type"],
         )
 
-    @application.middleware("http")
-    async def security_headers(request: Request, call_next) -> Response:  # type: ignore[no-untyped-def]
-        response: Response = await call_next(request)
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        return response
+    # Edge security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy)
+    # are set by Caddy to avoid duplicate headers on proxied responses.
 
     prefix = "/api/v1"
     application.include_router(health.router, prefix=prefix)
@@ -79,6 +74,7 @@ def create_app(
     application.include_router(users.router, prefix=prefix)
     application.include_router(settings_api.router, prefix=prefix)
     application.include_router(services.router, prefix=prefix)
+    application.include_router(hardware.router, prefix=prefix)
     application.include_router(integrations.router, prefix=prefix)
     application.include_router(audit.router, prefix=prefix)
 

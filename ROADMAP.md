@@ -8,7 +8,7 @@ Cronograma objetivo: 24 semanas (sujeto a disponibilidad y evidencia de pruebas)
 | 02 | Sistema base | `0.0.2` | 1–2 | Debian 13 minimal estable con red y perfil 8 GB | Scripts listos (pendiente prueba en equipo físico) |
 | 03 | Infraestructura Docker | `0.1.0` | 2–3 | Instalador único con HA, Mosquitto, Node-RED, Caddy y Ollama vacío | Completado (hito `v0.1.0` verificado en vivo) |
 | 04 | Home AI Core | `0.2.0` | 3–5 | API FastAPI autenticada + SQLite + agente privilegiado + OpenAPI | Completado (verificado en vivo con Docker y Caddy) |
-| 05 | Hardware y recursos | `0.2.1` | 5–6 | Detección, métricas y perfiles 8/16/32/64 GB | Pendiente |
+| 05 | Hardware y recursos | `0.2.1` | 5–6 | Detección, métricas y perfiles 8/16/32/64 GB | Completado (34/34 tests OK; verificado en vivo en Docker + Caddy) |
 | 06 | Asistente inicial | `0.3.0` | 6–7 | Configuración completa desde celular sin terminal | Pendiente |
 | 07 | Model Manager | `0.4.0` | 7–9 | Selección segura, descarga, benchmark, reversión en 8 GB | Pendiente |
 | 08 | IA externa | `0.4.1` | 9–10 | Proveedores configurables desde navegador, fallback y privacidad | Pendiente |

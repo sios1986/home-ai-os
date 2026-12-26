@@ -77,6 +77,26 @@ MIGRATIONS: list[tuple[str, str]] = [
         CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log (created_at);
         """,
     ),
+    (
+        "002_hardware_samples",
+        """
+        CREATE TABLE IF NOT EXISTS hardware_samples (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            label TEXT NOT NULL DEFAULT 'baseline',
+            ram_total_bytes INTEGER NOT NULL,
+            ram_used_bytes INTEGER NOT NULL,
+            ram_avail_bytes INTEGER NOT NULL,
+            swap_used_bytes INTEGER NOT NULL,
+            ai_budget_bytes INTEGER NOT NULL,
+            profile_id TEXT NOT NULL,
+            pressure_level TEXT NOT NULL,
+            recommended_action TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_hw_samples_created ON hardware_samples (created_at);
+        """,
+    ),
 ]
 
 

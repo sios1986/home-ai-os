@@ -1,5 +1,6 @@
-# Home AI OS — Core API (Stage 04)
-# Runs as non-root user and never mounts /var/run/docker.sock.
+# Home AI OS — Core API (Stage 05)
+# Build context is the repository root (so hardware/ is bundled cleanly).
+# Runs as non-root user (1000:1000) and never mounts /var/run/docker.sock.
 
 FROM python:3.12-slim
 
@@ -9,15 +10,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY requirements.txt ./
+COPY core/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 RUN groupadd --system --gid 1000 homeai && useradd --system --uid 1000 --gid homeai --home-dir /app --shell /usr/sbin/nologin homeai \
     && mkdir -p /var/lib/homeai/core \
     && chown -R homeai:homeai /var/lib/homeai/core /app
 
-COPY app ./app
-COPY agent ./agent
+COPY core/app ./app
+COPY core/agent ./agent
+COPY hardware ./hardware
 
 USER homeai
 

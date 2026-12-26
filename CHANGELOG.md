@@ -2,6 +2,15 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-25
+### Added
+- **Módulo de hardware (`hardware/`):** detector de solo lectura (`detector.py`: CPU, arquitectura, RAM/swap/PSI, GPU, disco, red, USB, temperatura), perfiles `8gb`/`16gb`/`32gb`/`64gb` con fórmula de presupuesto IA y evaluador de presión con prioridad domótica (`profiles.py`), CLI (`cli.py`) y `README.md` (solo stdlib Python).
+- **Integración en Core:** endpoints `/api/v1/hardware/{summary,metrics,profiles,sample,samples}` (`core/app/api/hardware.py`), migración idempotente `002_hardware_samples` (`core/app/db/migrations.py`), `hardware/` empaquetado en `core/Dockerfile` y `build.context: ..` en `infrastructure/compose.yaml`.
+- **Pruebas:** `tests/unit/test_stage05_hardware.py` (34/34 OK) y trazabilidad en `aidlc-docs/work-items/WI-005.md`.
+
+### Fixed
+- Eliminada la duplicación de cabeceras HTTP de seguridad (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) entre FastAPI y Caddy dejando Caddy como origen único de borde.
+
 ## [0.2.0] - 2026-12-25
 ### Added
 - **Home AI Core (`core/`):** aplicación FastAPI (`app/main.py`) con configuración por variables de entorno (`app/config.py`), `Dockerfile` no-root y `requirements.txt` fijados.
