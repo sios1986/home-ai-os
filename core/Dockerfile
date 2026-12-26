@@ -22,6 +22,7 @@ COPY core/agent ./agent
 COPY hardware ./hardware
 COPY intelligence ./intelligence
 COPY integrations ./integrations
+COPY security ./security
 
 USER homeai
 

@@ -16,7 +16,7 @@ Cronograma objetivo: 24 semanas (sujeto a disponibilidad y evidencia de pruebas)
 | 10 | Integraciones | `0.5.0` | 12–14 | Catálogo modular bajo demanda sin afectar otros servicios | Completado (53/53 tests OK; verificado en vivo en Docker + Caddy) |
 | 11 | Dashboard y tablets | `0.6.0` | 13–15 | Control simulado desde celular, tablet y PC | Completado (55/55 tests OK, `dist/` OK; verificado en vivo `/dashboard/`; pulido visual futuro) |
 | 12 | Voz | `0.6.1` | 15–16 | STT/TTS local opcional sin saturar el equipo | Completado (58/58 tests OK; verificado en vivo en Docker + Caddy) |
-| 13 | Seguridad y recuperación | `0.7.0` | 15–17 | Secretos únicos, cifrado, respaldos, restauración y pruebas auth | Pendiente |
+| 13 | Seguridad y recuperación | `0.7.0` | 15–17 | Secretos únicos, cifrado, respaldos, restauración y pruebas auth | Completado (62/62 tests OK; verificado en vivo en Docker + Caddy) |
 | 14 | Actualizaciones | `0.8.0` | 17–18 | Manifiestos firmados, actualización y reversión comprobada | Pendiente |
 | 15 | Construcción ISO | `0.9.0` | 18–20 | ISO instalable offline, SHA256, firma, SBOM y licencias | Pendiente |
 | 16 | Piloto y comercialización | `1.0.0` | 20–24 | Piloto en Yoga 370 y otra vivienda, evidencia y normativa | Pendiente |

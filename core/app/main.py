@@ -25,6 +25,7 @@ from app.api import (
     integrations,
     models,
     providers,
+    recovery,
     services,
     settings as settings_api,
     setup,
@@ -39,7 +40,9 @@ from app.integrations.homeassistant import HomeAssistantClient
 from app.integrations.mqtt import MqttClient
 from app.integrations.ollama import OllamaClient
 from app.security.auth import ensure_bootstrap_pairing_code
+from app.security.rate_limit import SlidingWindowRateLimiter
 from app.security.secrets_store import SecretsStore
+from security.identity import ensure_instance_identity
 
 
 def create_app(
@@ -65,6 +68,10 @@ def create_app(
         app.state.settings = cfg
         app.state.db = db
         app.state.secrets_store = SecretsStore(cfg.resolved_secret_key_file)
+        app.state.rate_limiter = SlidingWindowRateLimiter(
+            max_requests=cfg.auth_rate_limit_per_min, window_seconds=60
+        )
+        ensure_instance_identity(cfg.data_dir / "instance.json")
         app.state.agent = agent_backend or build_agent_backend(
             cfg.agent_mode, cfg.agent_url, cfg.agent_token
         )
@@ -121,6 +128,7 @@ def create_app(
     application.include_router(setup.router, prefix=prefix)
     application.include_router(integrations.router, prefix=prefix)
     application.include_router(catalog_integrations.router, prefix=prefix)
+    application.include_router(recovery.router, prefix=prefix)
     application.include_router(audit.router, prefix=prefix)
 
     return application

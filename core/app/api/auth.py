@@ -32,6 +32,12 @@ class LoginRequest(BaseModel):
 
 @router.post("/bootstrap", status_code=status.HTTP_201_CREATED)
 def bootstrap_admin(payload: BootstrapRequest, request: Request) -> dict[str, object]:
+    client_ip = request.client.host if request.client else "unknown"
+    if not request.app.state.rate_limiter.allow(f"bootstrap:{client_ip}"):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many bootstrap attempts; please wait",
+        )
     db = request.app.state.db
     settings = request.app.state.settings
     denied = False
@@ -81,6 +87,12 @@ def bootstrap_admin(payload: BootstrapRequest, request: Request) -> dict[str, ob
 
 @router.post("/login")
 def login(payload: LoginRequest, request: Request) -> dict[str, object]:
+    client_ip = request.client.host if request.client else "unknown"
+    if not request.app.state.rate_limiter.allow(f"login:{client_ip}"):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many login attempts; please wait",
+        )
     db = request.app.state.db
     settings = request.app.state.settings
     denied = False

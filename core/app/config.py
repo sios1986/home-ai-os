@@ -13,13 +13,15 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "Home AI Core"
-    app_version: str = "0.6.1"
+    app_version: str = "0.7.0"
     domotics_mode: str = "mock"  # mock | homeassistant
     voice_mode: str = "mock"  # mock | http
     stt_url: str = ""
     tts_url: str = ""
     data_dir: Path = Path("/var/lib/homeai/core")
     import_dir: Path = Path("/var/lib/homeai/imports")
+    backups_dir: Path = Path("/var/backups/homeai")
+    auth_rate_limit_per_min: int = 15
     db_path: Path | None = None
     secret_key_file: Path | None = None
     pairing_code_file: Path | None = None
@@ -55,6 +57,7 @@ class Settings:
 def load_settings() -> Settings:
     data_dir = Path(os.environ.get("HOMEAI_DATA_DIR", "/var/lib/homeai/core"))
     import_dir = Path(os.environ.get("HOMEAI_IMPORT_DIR", "/var/lib/homeai/imports"))
+    backups_dir = Path(os.environ.get("HOMEAI_BACKUPS_DIR", "/var/backups/homeai"))
     db_raw = os.environ.get("HOMEAI_DB_PATH", "").strip()
     key_raw = os.environ.get("HOMEAI_SECRET_KEY_FILE", "").strip()
     pair_raw = os.environ.get("HOMEAI_PAIRING_CODE_FILE", "").strip()
@@ -64,6 +67,8 @@ def load_settings() -> Settings:
     return Settings(
         data_dir=data_dir,
         import_dir=import_dir,
+        backups_dir=backups_dir,
+        auth_rate_limit_per_min=int(os.environ.get("HOMEAI_AUTH_RATE_LIMIT", "15")),
         db_path=Path(db_raw) if db_raw else None,
         secret_key_file=Path(key_raw) if key_raw else None,
         pairing_code_file=Path(pair_raw) if pair_raw else None,

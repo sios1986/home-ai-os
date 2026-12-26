@@ -110,7 +110,7 @@ if [ "$CONFIG_ONLY" -eq 1 ]; then
   exit 0
 fi
 
-for sub in caddy/data caddy/config core homeassistant mosquitto/config mosquitto/data nodered ollama; do
+for sub in backups caddy/data caddy/config core homeassistant mosquitto/config mosquitto/data nodered ollama; do
   mkdir -p "${DATA_DIR}/${sub}"
 done
 
@@ -128,7 +128,7 @@ if [ ! -f "$PASSWD_FILE" ]; then
 fi
 
 # Ensure container runtime users can access their bind-mounted data (idempotent)
-chown -R 1000:1000 "${DATA_DIR}/core" "${DATA_DIR}/nodered"
+chown -R 1000:1000 "${DATA_DIR}/backups" "${DATA_DIR}/core" "${DATA_DIR}/nodered"
 chown -R 1883:1883 "${DATA_DIR}/mosquitto/data"
 chown 1883:1883 "$PASSWD_FILE"
 chmod 0640 "$PASSWD_FILE"

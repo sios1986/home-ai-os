@@ -2,6 +2,13 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-26
+### Added
+- **Identidad única y respaldo cifrado portable (`security/`):** generación de identidad única por instancia (`identity.py`), respaldos SQLite consistentes cifrados con PBKDF2-HMAC-SHA256 (390k iteraciones) + Fernet en formato `.haosbackup` con protección contra *path traversal* (`backup.py`), auditoría automatizada de secretos/URLs prohibidas (`audit_repo.py`) y rollback de red con confirmación y *dry-run* (`network-rollback.sh`).
+- **Rate limiting y API de recuperación (`core/app/security/rate_limit.py`, `core/app/api/recovery.py`):** limitador de ventana deslizante en `bootstrap`/`login` (`429`), endpoints `/api/v1/recovery/{identity,security-check,backups,backup,restore,factory-reset}` con RBAC `administrador`, pre-respaldo automático y `dry_run: true` por defecto en `factory-reset`.
+- **Infraestructura `0.7.0`:** montaje persistente `/var/backups/homeai` (`HOMEAI_BACKUPS_DIR`) en `infrastructure/compose.yaml`, `installer/deploy-stack.sh` y empaquetado de `security/` en `core/Dockerfile`.
+- **Pruebas:** `tests/unit/test_stage13_security.py` (62/62 OK) y trazabilidad en `aidlc-docs/work-items/WI-013.md`.
+
 ## [0.6.1] - 2026-12-26
 ### Added
 - **Subsistema de voz opcional (`intelligence/voice.py`):** perfiles declarativos Whisper ligero (STT) y Piper (TTS) sin pesos en Git/ISO, `MockVoiceBackend` y `HttpVoiceBackend`, límite de clip (`5 MB`), guarda de RAM para perfil 8 GB y política de retención cero (`retain_audio: false`).

@@ -1,9 +1,9 @@
 # AI-DLC State
 
 - Project: Home AI OS
-- Current Version: `0.6.1`
-- Current Roadmap Stage: Etapa 12 — Voz (`COMPLETE`)
-- Active Work Item: none (`WI-012` COMPLETE)
+- Current Version: `0.7.0`
+- Current Roadmap Stage: Etapa 13 — Seguridad y recuperación (`COMPLETE`)
+- Active Work Item: none (`WI-013` COMPLETE)
 - Prior Work Items:
   - `WI-001` (`IMPLEMENTED_PENDING_VALIDATION` — dev tools `MANUAL_PASS`; Debian 13 ISO install deferred)
   - `WI-002` (`IMPLEMENTED_PENDING_VALIDATION` — local checks `AUTO_PASS`; physical Debian 13 test pending)
@@ -16,8 +16,9 @@
   - `WI-009` (`COMPLETE` — live Docker/Caddy `0.4.2` & `/api/v1/assistant/entities` `401` gate `MANUAL_PASS`, 49/49 unit/API tests `AUTO_PASS`, commit `175ca8d`)
   - `WI-010` (`COMPLETE` — live Docker/Caddy `0.5.0` & `/api/v1/catalog/integrations` `401` gate `MANUAL_PASS`, 53/53 unit/API tests `AUTO_PASS`, commit `478e7ae`)
   - `WI-011` (`COMPLETE` — live `/dashboard/`, PWA manifest, global `es`/`en` & `0.6.0` `MANUAL_PASS`, 55/55 unit/API tests `AUTO_PASS`, commit `ad1e233`; future UI polish noted)
-  - `WI-012` (`COMPLETE` — live Docker/Caddy `0.6.1` & `/api/v1/voice/status` `401` gate `MANUAL_PASS`, 58/58 unit/API tests `AUTO_PASS`)
-- Next Stage: Etapa 13 — Seguridad y recuperación (`0.7.0`)
+  - `WI-012` (`COMPLETE` — live Docker/Caddy `0.6.1` & `/api/v1/voice/status` `401` gate `MANUAL_PASS`, 58/58 unit/API tests `AUTO_PASS`, commit `51ca983`)
+  - `WI-013` (`COMPLETE` — live Docker/Caddy `0.7.0` & `/api/v1/recovery/identity` `401` gate `MANUAL_PASS`, `bash -n`, `shellcheck`, `audit_repo`, 62/62 unit/API tests & `compose config` `AUTO_PASS`)
+- Next Stage: Etapa 14 — Actualizaciones (`0.8.0`)
 - Authoritative Docs: `README.md`, `ARCHITECTURE.md`, `REQUIREMENTS.md`, `ROADMAP.md`, `SECURITY.md`, `TESTING.md`, `PROGRESS.md`
 - Master Plan: `documentation/HomeAI-OS-Plan-Completo.md`
 - Note: Do not persist Session Tier in this file as execution authority.
