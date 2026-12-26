@@ -13,7 +13,8 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "Home AI Core"
-    app_version: str = "0.4.1"
+    app_version: str = "0.4.2"
+    domotics_mode: str = "mock"  # mock | homeassistant
     data_dir: Path = Path("/var/lib/homeai/core")
     import_dir: Path = Path("/var/lib/homeai/imports")
     db_path: Path | None = None
@@ -71,5 +72,6 @@ def load_settings() -> Settings:
         agent_mode=os.environ.get("HOMEAI_AGENT_MODE", "mock").strip().lower(),
         agent_url=os.environ.get("HOMEAI_AGENT_URL", "").strip(),
         agent_token=os.environ.get("HOMEAI_AGENT_TOKEN", "").strip(),
+        domotics_mode=os.environ.get("HOMEAI_DOMOTICS_MODE", "mock").strip().lower(),
         cors_origins=cors,
     )

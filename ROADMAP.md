@@ -11,8 +11,8 @@ Cronograma objetivo: 24 semanas (sujeto a disponibilidad y evidencia de pruebas)
 | 05 | Hardware y recursos | `0.2.1` | 5–6 | Detección, métricas y perfiles 8/16/32/64 GB | Completado (34/34 tests OK; verificado en vivo en Docker + Caddy) |
 | 06 | Asistente inicial | `0.3.0` | 6–7 | Configuración completa desde celular sin terminal | Completado (37/37 tests OK, `dist/` OK, verificado en vivo `/setup/`) |
 | 07 | Model Manager | `0.4.0` | 7–9 | Selección segura, descarga, benchmark, reversión en 8 GB | Completado (42/42 tests OK; verificado en vivo en Docker + Caddy) |
-| 08 | IA externa | `0.4.1` | 9–10 | Proveedores configurables desde navegador, fallback y privacidad | Implementado (46/46 tests OK; pendiente rebuild Docker `0.4.1`) |
-| 09 | Conversación y acciones | `0.4.2` | 10–12 | Acciones correctas y autorizadas sin inventar resultados | Pendiente |
+| 08 | IA externa | `0.4.1` | 9–10 | Proveedores configurables desde navegador, fallback y privacidad | Completado (46/46 tests OK; verificado en vivo en Docker + Caddy `0.4.2`) |
+| 09 | Conversación y acciones | `0.4.2` | 10–12 | Acciones correctas y autorizadas sin inventar resultados | Completado (49/49 tests OK, bilingüe `es`/`en`; verificado en vivo en Docker + Caddy) |
 | 10 | Integraciones | `0.5.0` | 12–14 | Catálogo modular bajo demanda sin afectar otros servicios | Pendiente |
 | 11 | Dashboard y tablets | `0.6.0` | 13–15 | Control simulado desde celular, tablet y PC | Pendiente |
 | 12 | Voz | `0.6.1` | 15–16 | STT/TTS local opcional sin saturar el equipo | Pendiente |

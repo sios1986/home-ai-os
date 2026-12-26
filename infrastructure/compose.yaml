@@ -61,12 +61,13 @@ services:
     build:
       context: ..
       dockerfile: core/Dockerfile
-    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.4.1}
+    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.4.2}
     container_name: homeai-core
     restart: unless-stopped
     environment:
       - HOMEAI_DATA_DIR=/var/lib/homeai/core
       - HOMEAI_IMPORT_DIR=/var/lib/homeai/imports
+      - HOMEAI_DOMOTICS_MODE=${HOMEAI_DOMOTICS_MODE:-mock}
       - HOMEAI_HA_URL=http://homeassistant:8123
       - HOMEAI_MQTT_HOST=mosquitto
       - HOMEAI_MQTT_PORT=1883

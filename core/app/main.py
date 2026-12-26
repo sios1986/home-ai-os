@@ -9,7 +9,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from agent.service import AgentBackend, build_agent_backend
-from app.api import audit, auth, hardware, health, integrations, models, providers, services, settings as settings_api, setup, users
+from app.actions.backends import (
+    DomoticsBackend,
+    HomeAssistantDomoticsBackend,
+    SimulatedDomoticsBackend,
+)
+from app.actions.engine import ActionEngine
+from app.api import assistant, audit, auth, hardware, health, integrations, models, providers, services, settings as settings_api, setup, users
 from app.config import Settings, load_settings
 from app.db.database import Database
 from app.db.migrations import run_migrations, seed_default_services
@@ -27,6 +33,7 @@ def create_app(
     ha_client: HomeAssistantClient | None = None,
     mqtt_client: MqttClient | None = None,
     ollama_client: OllamaClient | None = None,
+    domotics_backend: DomoticsBackend | None = None,
 ) -> FastAPI:
     cfg = settings or load_settings()
 
@@ -47,6 +54,18 @@ def create_app(
         app.state.ha_client = ha_client or HomeAssistantClient(cfg.ha_url)
         app.state.mqtt_client = mqtt_client or MqttClient(cfg.mqtt_host, cfg.mqtt_port)
         app.state.ollama_client = ollama_client or OllamaClient(cfg.ollama_url)
+        if domotics_backend is not None:
+            backend = domotics_backend
+        elif cfg.domotics_mode == "homeassistant":
+            def _ha_token_getter() -> str | None:
+                with db.session() as conn:
+                    return app.state.secrets_store.get_secret(conn, "homeassistant_token")
+
+            backend = HomeAssistantDomoticsBackend(app.state.ha_client, _ha_token_getter)
+        else:
+            backend = SimulatedDomoticsBackend()
+        app.state.domotics_backend = backend
+        app.state.action_engine = ActionEngine(backend)
         yield
 
     application = FastAPI(
@@ -77,6 +96,7 @@ def create_app(
     application.include_router(hardware.router, prefix=prefix)
     application.include_router(models.router, prefix=prefix)
     application.include_router(providers.router, prefix=prefix)
+    application.include_router(assistant.router, prefix=prefix)
     application.include_router(setup.router, prefix=prefix)
     application.include_router(integrations.router, prefix=prefix)
     application.include_router(audit.router, prefix=prefix)

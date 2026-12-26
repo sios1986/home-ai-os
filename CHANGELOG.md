@@ -2,6 +2,14 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-12-25
+### Added
+- **Router de intenciones bilingüe `es`/`en` (`intelligence/intent_router.py`):** comandos deterministas locales (`< 1 s`, sin LLM), sinónimos/habitaciones en español e inglés, detección de ambigüedad, contexto acotado (`trim_history`) y filtro contra *prompt injection*.
+- **Motor seguro de acciones (`core/app/actions/`):** único punto autorizado para ejecutar acciones domóticas (`ActionEngine`), verificación real post-acción (`get_state`, sin inventar resultados), `SimulatedDomoticsBackend` para desarrollo seguro y `HomeAssistantDomoticsBackend` REST/Assist.
+- **API de asistente y confirmaciones (`core/app/api/assistant.py`, migración `006_assistant_actions`):** `/api/v1/assistant/{entities,history,message,confirm}` con idioma tomado de `setup_state.home.locale` o parámetro `language` (`es`/`en`), tokens de confirmación de un solo uso (TTL 5 min, atados al usuario) para acciones sensibles (`lock`, `unlock`, `turn_off_all`) y auditoría completa.
+- **Adaptador Home Assistant ampliado (`core/app/integrations/homeassistant.py`):** `list_states`, `get_state`, `call_service` y `process_conversation` (Assist).
+- **Pruebas:** `tests/unit/test_stage09_assistant.py` (49/49 OK) y trazabilidad en `aidlc-docs/work-items/WI-009.md`.
+
 ## [0.4.1] - 2026-12-25
 ### Added
 - **Proveedores externos configurables (`intelligence/providers.py`):** contrato unificado y adaptadores `openai`, `gemini`, `anthropic`, `openai_compatible` y `remote_ollama` sin URLs externas fijas, lista blanca de cabeceras, protección SSRF y router de *fallback* por prioridad.
