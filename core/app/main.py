@@ -29,7 +29,9 @@ from app.api import (
     settings as settings_api,
     setup,
     users,
+    voice,
 )
+from intelligence.voice import VoiceBackend, build_voice_backend
 from app.config import Settings, load_settings
 from app.db.database import Database
 from app.db.migrations import run_migrations, seed_default_services
@@ -48,6 +50,7 @@ def create_app(
     mqtt_client: MqttClient | None = None,
     ollama_client: OllamaClient | None = None,
     domotics_backend: DomoticsBackend | None = None,
+    voice_backend: VoiceBackend | None = None,
 ) -> FastAPI:
     cfg = settings or load_settings()
 
@@ -80,6 +83,9 @@ def create_app(
             backend = SimulatedDomoticsBackend()
         app.state.domotics_backend = backend
         app.state.action_engine = ActionEngine(backend)
+        app.state.voice_backend = voice_backend or build_voice_backend(
+            cfg.voice_mode, cfg.stt_url, cfg.tts_url
+        )
         yield
 
     application = FastAPI(
@@ -111,6 +117,7 @@ def create_app(
     application.include_router(models.router, prefix=prefix)
     application.include_router(providers.router, prefix=prefix)
     application.include_router(assistant.router, prefix=prefix)
+    application.include_router(voice.router, prefix=prefix)
     application.include_router(setup.router, prefix=prefix)
     application.include_router(integrations.router, prefix=prefix)
     application.include_router(catalog_integrations.router, prefix=prefix)

@@ -2,6 +2,12 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] - 2026-12-26
+### Added
+- **Subsistema de voz opcional (`intelligence/voice.py`):** perfiles declarativos Whisper ligero (STT) y Piper (TTS) sin pesos en Git/ISO, `MockVoiceBackend` y `HttpVoiceBackend`, límite de clip (`5 MB`), guarda de RAM para perfil 8 GB y política de retención cero (`retain_audio: false`).
+- **API de voz push-to-talk (`core/app/api/voice.py`):** `/api/v1/voice/{status,config,command}` sincronizado con idioma global `es`/`en`, pipeline STT → `IntentRouter`/`ActionEngine` → TTS WAV, `wake_word_enabled: false` por defecto, RBAC y auditoría.
+- **Pruebas:** `tests/unit/test_stage12_voice.py` (58/58 OK) y trazabilidad en `aidlc-docs/work-items/WI-012.md`.
+
 ## [0.6.0] - 2026-12-26
 ### Added
 - **Dashboard unificado y PWA (`frontend/src/Dashboard.tsx`, `i18n.ts`, `public/manifest.webmanifest`):** identidad OSVN INNOVA en gris pizarra suave (`#D8E0E8`) + tema oscuro opcional, modo kiosco (fullscreen), habitaciones/escenas en tiempo real (*polling* 5 s), chat seguro con confirmación de 2 pasos, sección de cámaras compatibles ONVIF/RTSP, panel avanzado protegido por roles y enlaces a Home Assistant (`/`) y Node-RED (`/nodered/`).
