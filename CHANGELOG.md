@@ -2,6 +2,13 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2026-12-26
+### Added
+- **Subsistema de actualizaciones firmadas (`updates/`):** manifiestos JSON canónicos firmados con **Ed25519** y verificación SHA-256 sin llaves privadas en Git (`manifest.py`), validadores de canal `stable`/`beta`, SemVer, arquitectura, RAM y espacio en disco con margen de 256 MiB más planificador de ventanas de mantenimiento `ZoneInfo` (`checker.py`), actualizador atómico e independiente de catálogos `intelligence`/`integrations` con reversión (`catalog_updater.py`) y guía de recuperación de Debian 13 (`OS_RECOVERY.md`).
+- **API y migración `008_updates` (`core/app/api/updates.py`, `core/app/db/migrations.py`):** tablas `update_history` y `maintenance_config`, endpoints `/api/v1/updates/{status,history,maintenance,verify,apply,catalog/apply,{update_id}/rollback}` con *fail-closed* si no hay llaves de confianza, verificación SHA-256 de payload de catálogo, `dry_run: true` por defecto, snapshot SQLite consistente (+ `.haosbackup` opcional), healthcheck con **auto-rollback (`502`)** y RBAC/auditoría.
+- **Mantenimiento e infraestructura `0.8.0`:** helper `maintenance/apply-update.sh` (`--dry-run` / `--apply` / `--rollback`), `COPY updates ./updates` en `core/Dockerfile`, montaje `HOMEAI_UPDATES_DIR=/var/lib/homeai/updates` en `infrastructure/compose.yaml` e `installer/deploy-stack.sh`.
+- **Pruebas:** `tests/unit/test_stage14_updates.py` (67/67 OK) y trazabilidad en `aidlc-docs/work-items/WI-014.md`.
+
 ## [0.7.0] - 2026-12-26
 ### Added
 - **Identidad única y respaldo cifrado portable (`security/`):** generación de identidad única por instancia (`identity.py`), respaldos SQLite consistentes cifrados con PBKDF2-HMAC-SHA256 (390k iteraciones) + Fernet en formato `.haosbackup` con protección contra *path traversal* (`backup.py`), auditoría automatizada de secretos/URLs prohibidas (`audit_repo.py`) y rollback de red con confirmación y *dry-run* (`network-rollback.sh`).

@@ -232,6 +232,44 @@ MIGRATIONS: list[tuple[str, str]] = [
         );
         """,
     ),
+    (
+        "008_updates",
+        """
+        CREATE TABLE IF NOT EXISTS update_history (
+            update_id TEXT PRIMARY KEY,
+            kind TEXT NOT NULL CHECK (kind IN ('app', 'catalog')),
+            release_id TEXT NOT NULL,
+            from_version TEXT NOT NULL,
+            to_version TEXT NOT NULL,
+            channel TEXT NOT NULL CHECK (channel IN ('stable', 'beta')),
+            status TEXT NOT NULL CHECK (status IN ('applied', 'failed', 'rolled_back', 'dry_run')),
+            snapshot_dir TEXT NOT NULL DEFAULT '',
+            backup_file TEXT NOT NULL DEFAULT '',
+            details_json TEXT NOT NULL DEFAULT '{}',
+            actor_user_id INTEGER,
+            created_at TEXT NOT NULL,
+            finished_at TEXT NOT NULL,
+            FOREIGN KEY (actor_user_id) REFERENCES users (id) ON DELETE SET NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_update_history_created ON update_history (created_at);
+
+        CREATE TABLE IF NOT EXISTS maintenance_config (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            enabled INTEGER NOT NULL DEFAULT 1,
+            channel TEXT NOT NULL DEFAULT 'stable' CHECK (channel IN ('stable', 'beta')),
+            window_start TEXT NOT NULL DEFAULT '02:00',
+            window_end TEXT NOT NULL DEFAULT '04:00',
+            timezone TEXT NOT NULL DEFAULT 'UTC',
+            auto_check INTEGER NOT NULL DEFAULT 1,
+            auto_apply_catalogs INTEGER NOT NULL DEFAULT 0,
+            auto_apply_apps INTEGER NOT NULL DEFAULT 0,
+            updated_by INTEGER,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+        );
+        """,
+    ),
 ]
 
 

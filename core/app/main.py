@@ -29,6 +29,7 @@ from app.api import (
     services,
     settings as settings_api,
     setup,
+    updates,
     users,
     voice,
 )
@@ -71,6 +72,8 @@ def create_app(
         app.state.rate_limiter = SlidingWindowRateLimiter(
             max_requests=cfg.auth_rate_limit_per_min, window_seconds=60
         )
+        app.state.update_trusted_public_keys = None
+        app.state.update_healthcheck = None
         ensure_instance_identity(cfg.data_dir / "instance.json")
         app.state.agent = agent_backend or build_agent_backend(
             cfg.agent_mode, cfg.agent_url, cfg.agent_token
@@ -129,6 +132,7 @@ def create_app(
     application.include_router(integrations.router, prefix=prefix)
     application.include_router(catalog_integrations.router, prefix=prefix)
     application.include_router(recovery.router, prefix=prefix)
+    application.include_router(updates.router, prefix=prefix)
     application.include_router(audit.router, prefix=prefix)
 
     return application

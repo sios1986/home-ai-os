@@ -23,6 +23,7 @@ COPY hardware ./hardware
 COPY intelligence ./intelligence
 COPY integrations ./integrations
 COPY security ./security
+COPY updates ./updates
 
 USER homeai
 

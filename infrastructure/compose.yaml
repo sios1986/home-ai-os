@@ -61,12 +61,15 @@ services:
     build:
       context: ..
       dockerfile: core/Dockerfile
-    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.7.0}
+    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.8.0}
     container_name: homeai-core
     restart: unless-stopped
     environment:
       - HOMEAI_DATA_DIR=/var/lib/homeai/core
       - HOMEAI_BACKUPS_DIR=/var/backups/homeai
+      - HOMEAI_UPDATES_DIR=/var/lib/homeai/updates
+      - HOMEAI_UPDATE_MODE=${HOMEAI_UPDATE_MODE:-mock}
+      - HOMEAI_UPDATE_PUBLIC_KEYS_FILE=${HOMEAI_UPDATE_PUBLIC_KEYS_FILE:-}
       - HOMEAI_IMPORT_DIR=/var/lib/homeai/imports
       - HOMEAI_DOMOTICS_MODE=${HOMEAI_DOMOTICS_MODE:-mock}
       - HOMEAI_VOICE_MODE=${HOMEAI_VOICE_MODE:-mock}
@@ -80,6 +83,7 @@ services:
     volumes:
       - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/core:/var/lib/homeai/core
       - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/backups:/var/backups/homeai
+      - ${HOMEAI_DATA_DIR:-/var/lib/homeai}/updates:/var/lib/homeai/updates
     networks:
       - homeai_internal
     mem_limit: ${HOMEAI_CORE_MEM_LIMIT:-256m}

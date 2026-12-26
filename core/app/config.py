@@ -13,7 +13,7 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "Home AI Core"
-    app_version: str = "0.7.0"
+    app_version: str = "0.8.0"
     domotics_mode: str = "mock"  # mock | homeassistant
     voice_mode: str = "mock"  # mock | http
     stt_url: str = ""
@@ -21,6 +21,9 @@ class Settings:
     data_dir: Path = Path("/var/lib/homeai/core")
     import_dir: Path = Path("/var/lib/homeai/imports")
     backups_dir: Path = Path("/var/backups/homeai")
+    updates_dir: Path = Path("/var/lib/homeai/updates")
+    update_mode: str = "mock"  # mock | local
+    update_public_keys_file: Path | None = None
     auth_rate_limit_per_min: int = 15
     db_path: Path | None = None
     secret_key_file: Path | None = None
@@ -58,6 +61,8 @@ def load_settings() -> Settings:
     data_dir = Path(os.environ.get("HOMEAI_DATA_DIR", "/var/lib/homeai/core"))
     import_dir = Path(os.environ.get("HOMEAI_IMPORT_DIR", "/var/lib/homeai/imports"))
     backups_dir = Path(os.environ.get("HOMEAI_BACKUPS_DIR", "/var/backups/homeai"))
+    updates_dir = Path(os.environ.get("HOMEAI_UPDATES_DIR", "/var/lib/homeai/updates"))
+    update_keys_raw = os.environ.get("HOMEAI_UPDATE_PUBLIC_KEYS_FILE", "").strip()
     db_raw = os.environ.get("HOMEAI_DB_PATH", "").strip()
     key_raw = os.environ.get("HOMEAI_SECRET_KEY_FILE", "").strip()
     pair_raw = os.environ.get("HOMEAI_PAIRING_CODE_FILE", "").strip()
@@ -68,6 +73,9 @@ def load_settings() -> Settings:
         data_dir=data_dir,
         import_dir=import_dir,
         backups_dir=backups_dir,
+        updates_dir=updates_dir,
+        update_mode=os.environ.get("HOMEAI_UPDATE_MODE", "mock").strip().lower(),
+        update_public_keys_file=Path(update_keys_raw) if update_keys_raw else None,
         auth_rate_limit_per_min=int(os.environ.get("HOMEAI_AUTH_RATE_LIMIT", "15")),
         db_path=Path(db_raw) if db_raw else None,
         secret_key_file=Path(key_raw) if key_raw else None,
