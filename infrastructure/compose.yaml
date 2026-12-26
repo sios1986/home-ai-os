@@ -61,7 +61,7 @@ services:
     build:
       context: ..
       dockerfile: core/Dockerfile
-    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.4.0}
+    image: ${HOMEAI_CORE_IMAGE:-homeai/core:0.4.1}
     container_name: homeai-core
     restart: unless-stopped
     environment:

@@ -2,6 +2,12 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-12-25
+### Added
+- **Proveedores externos configurables (`intelligence/providers.py`):** contrato unificado y adaptadores `openai`, `gemini`, `anthropic`, `openai_compatible` y `remote_ollama` sin URLs externas fijas, lista blanca de cabeceras, protección SSRF y router de *fallback* por prioridad.
+- **API y persistencia (`core/app/api/providers.py`, migración `005_ai_providers`):** `/api/v1/providers` (CRUD, `/privacy`, `/{id}/test`, `/generate`), claves cifradas en Fernet, doble opt-in de privacidad cloud (`allow_cloud_data=false` por defecto) y cuotas diarias (`requests_used`/`tokens_used`).
+- **Pruebas:** `tests/unit/test_stage08_external_ai.py` (46/46 OK) y trazabilidad en `aidlc-docs/work-items/WI-008.md`.
+
 ## [0.4.0] - 2026-12-25
 ### Added
 - **Model Manager (`intelligence/`):** catálogo declarativo actualizable (`catalog.json`, sin pesos LLM), filtros por licencia/uso comercial/idioma/herramientas/perfil y presupuesto RAM `B`, protección contra *path traversal* en importación offline y benchmark domótico simulado (`model_manager.py`).

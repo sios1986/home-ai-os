@@ -159,6 +159,40 @@ MIGRATIONS: list[tuple[str, str]] = [
         CREATE INDEX IF NOT EXISTS idx_model_bench_tag ON model_benchmarks (model_tag);
         """,
     ),
+    (
+        "005_ai_providers",
+        """
+        CREATE TABLE IF NOT EXISTS ai_providers (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            adapter TEXT NOT NULL CHECK (adapter IN ('openai', 'gemini', 'anthropic', 'openai_compatible', 'remote_ollama')),
+            base_url TEXT NOT NULL,
+            endpoint_path TEXT NOT NULL DEFAULT '',
+            model TEXT NOT NULL,
+            is_cloud INTEGER NOT NULL DEFAULT 1,
+            priority INTEGER NOT NULL DEFAULT 100,
+            enabled INTEGER NOT NULL DEFAULT 1,
+            timeout_s REAL NOT NULL DEFAULT 15.0,
+            max_tokens INTEGER NOT NULL DEFAULT 512,
+            temperature REAL NOT NULL DEFAULT 0.2,
+            daily_request_limit INTEGER NOT NULL DEFAULT 0,
+            daily_token_limit INTEGER NOT NULL DEFAULT 0,
+            secret_name TEXT,
+            updated_by INTEGER,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS provider_usage (
+            provider_id TEXT NOT NULL,
+            day_utc TEXT NOT NULL,
+            requests_used INTEGER NOT NULL DEFAULT 0,
+            tokens_used INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY (provider_id, day_utc),
+            FOREIGN KEY (provider_id) REFERENCES ai_providers (id) ON DELETE CASCADE
+        );
+        """,
+    ),
 ]
 
 
