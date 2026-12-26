@@ -91,6 +91,7 @@ class TestStage04CoreStaticAndSecurity(unittest.TestCase):
             self.assertIn("004_model_manager", first)
             self.assertIn("005_ai_providers", first)
             self.assertIn("006_assistant_actions", first)
+            self.assertIn("007_integrations", first)
             self.assertEqual(second, [])
             self.assertGreaterEqual(count, 8)
 

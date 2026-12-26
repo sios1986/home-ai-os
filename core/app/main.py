@@ -15,7 +15,21 @@ from app.actions.backends import (
     SimulatedDomoticsBackend,
 )
 from app.actions.engine import ActionEngine
-from app.api import assistant, audit, auth, hardware, health, integrations, models, providers, services, settings as settings_api, setup, users
+from app.api import (
+    assistant,
+    audit,
+    auth,
+    catalog_integrations,
+    hardware,
+    health,
+    integrations,
+    models,
+    providers,
+    services,
+    settings as settings_api,
+    setup,
+    users,
+)
 from app.config import Settings, load_settings
 from app.db.database import Database
 from app.db.migrations import run_migrations, seed_default_services
@@ -99,6 +113,7 @@ def create_app(
     application.include_router(assistant.router, prefix=prefix)
     application.include_router(setup.router, prefix=prefix)
     application.include_router(integrations.router, prefix=prefix)
+    application.include_router(catalog_integrations.router, prefix=prefix)
     application.include_router(audit.router, prefix=prefix)
 
     return application

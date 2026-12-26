@@ -218,6 +218,20 @@ MIGRATIONS: list[tuple[str, str]] = [
         CREATE INDEX IF NOT EXISTS idx_conv_user ON conversation_history (user_id, id);
         """,
     ),
+    (
+        "007_integrations",
+        """
+        CREATE TABLE IF NOT EXISTS integration_states (
+            integration_id TEXT PRIMARY KEY,
+            enabled INTEGER NOT NULL DEFAULT 0,
+            config_json TEXT NOT NULL DEFAULT '{}',
+            status TEXT NOT NULL DEFAULT 'disabled',
+            updated_by INTEGER,
+            updated_at TEXT NOT NULL,
+            FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+        );
+        """,
+    ),
 ]
 
 

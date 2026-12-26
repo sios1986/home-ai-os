@@ -2,6 +2,12 @@
 
 Todos los cambios notables de **Home AI OS** se documentarán en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-26
+### Added
+- **Catálogo modular de integraciones (`integrations/`):** 11 fabricantes (`tuya`, `smart_life`, `sonoff`, `tapo`, `shelly`, `hue`, `aqara`, `xiaomi`, `ikea`, `alexa`, `google_home`) y 6 protocolos (`zigbee2mqtt`, `zwave_js`, `matter`, `thread`, `bluetooth`, `onvif_rtsp`) con notas bilingües `es`/`en`, matriz de compatibilidad (`COMPATIBILITY.md`) y detector de controladores USB/radio de solo lectura (`manager.py`).
+- **API y persistencia (`core/app/api/catalog_integrations.py`, migración `007_integrations`):** `/api/v1/catalog/integrations` (filtros, `/controllers`, `/{id}/enable`, `/{id}/disable`) con validación de hardware/RAM, RBAC y auditoría sin exponer `/var/run/docker.sock`.
+- **Pruebas:** `tests/unit/test_stage10_integrations.py` (53/53 OK) y trazabilidad en `aidlc-docs/work-items/WI-010.md`.
+
 ## [0.4.2] - 2026-12-25
 ### Added
 - **Router de intenciones bilingüe `es`/`en` (`intelligence/intent_router.py`):** comandos deterministas locales (`< 1 s`, sin LLM), sinónimos/habitaciones en español e inglés, detección de ambigüedad, contexto acotado (`trim_history`) y filtro contra *prompt injection*.

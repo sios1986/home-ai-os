@@ -13,7 +13,7 @@ Cronograma objetivo: 24 semanas (sujeto a disponibilidad y evidencia de pruebas)
 | 07 | Model Manager | `0.4.0` | 7–9 | Selección segura, descarga, benchmark, reversión en 8 GB | Completado (42/42 tests OK; verificado en vivo en Docker + Caddy) |
 | 08 | IA externa | `0.4.1` | 9–10 | Proveedores configurables desde navegador, fallback y privacidad | Completado (46/46 tests OK; verificado en vivo en Docker + Caddy `0.4.2`) |
 | 09 | Conversación y acciones | `0.4.2` | 10–12 | Acciones correctas y autorizadas sin inventar resultados | Completado (49/49 tests OK, bilingüe `es`/`en`; verificado en vivo en Docker + Caddy) |
-| 10 | Integraciones | `0.5.0` | 12–14 | Catálogo modular bajo demanda sin afectar otros servicios | Pendiente |
+| 10 | Integraciones | `0.5.0` | 12–14 | Catálogo modular bajo demanda sin afectar otros servicios | Completado (53/53 tests OK; verificado en vivo en Docker + Caddy) |
 | 11 | Dashboard y tablets | `0.6.0` | 13–15 | Control simulado desde celular, tablet y PC | Pendiente |
 | 12 | Voz | `0.6.1` | 15–16 | STT/TTS local opcional sin saturar el equipo | Pendiente |
 | 13 | Seguridad y recuperación | `0.7.0` | 15–17 | Secretos únicos, cifrado, respaldos, restauración y pruebas auth | Pendiente |
